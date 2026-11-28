@@ -3,13 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>頭竹苗福利社｜頭份・竹南・苗栗在地優惠平台</title>
-<meta name="description" content="頭竹苗福利社整合頭份、竹南、苗栗在地店家優惠，提供數位福利卡、優惠店家查詢、特約商合作與企業福利導入服務。">
+<title>頭竹苗福利社｜頭份・竹南・苗栗在地優惠平台與數位福利卡</title>
+<meta name="description" content="頭竹苗福利社整合苗栗竹南、頭份、苗栗市超過 60 家在地特約商店優惠，免費領取數位福利卡，提供美食飲品、生活服務查詢、特約商合作與企業福委會福利導入。">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://tzm.buyhappygo.com/">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://i.ytimg.com">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="頭竹苗福利社">
-<meta property="og:title" content="頭竹苗福利社｜頭份・竹南・苗栗在地優惠平台">
-<meta property="og:description" content="頭竹苗福利社整合頭份、竹南、苗栗在地店家優惠，提供數位福利卡、優惠店家查詢、特約商合作與企業福利導入服務。">
+<meta property="og:title" content="頭竹苗福利社｜頭份・竹南・苗栗在地優惠平台與數位福利卡">
+<meta property="og:description" content="頭竹苗福利社整合苗栗竹南、頭份、苗栗市超過 60 家在地特約商店優惠，免費領取數位福利卡，提供美食飲品、生活服務查詢、特約商合作與企業福委會福利導入。">
 <meta property="og:url" content="https://tzm.buyhappygo.com/">
 <meta property="og:image" content="https://tzm.buyhappygo.com/pics/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -18,51 +24,116 @@
 <meta property="og:locale" content="zh_TW">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#4B2E4F">
-<link rel="stylesheet" href="style.css?v=home-category-icons-20260703-1">
+<link rel="stylesheet" href="style.css?v=20261129">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "頭竹苗福利社",
-  "url": "https://tzm.buyhappygo.com/",
-  "description": "頭份、竹南、苗栗在地優惠平台與數位福利卡品牌，提供特約商店查詢、福利卡領取與企業合作資源。",
-  "publisher": {
-    "@type": "Organization",
-    "name": "頭竹苗福利社",
-    "areaServed": ["頭份", "竹南", "苗栗"]
-  }
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://tzm.buyhappygo.com/#organization",
+      "name": "頭竹苗福利社",
+      "alternateName": ["TZM 福利社", "頭竹苗數位福利卡", "我是竹南人特約福利社"],
+      "url": "https://tzm.buyhappygo.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://tzm.buyhappygo.com/pics/logo/tzm0000.png",
+        "width": 320,
+        "height": 320
+      },
+      "image": "https://tzm.buyhappygo.com/pics/og-image.jpg",
+      "description": "頭份、竹南、苗栗在地優惠平台與免費數位福利卡品牌，串連超過 60 家特約商店、在地民眾與企業校園福委資源。",
+      "areaServed": [
+        {"@type": "AdministrativeArea", "name": "苗栗縣竹南鎮"},
+        {"@type": "AdministrativeArea", "name": "苗栗縣頭份市"},
+        {"@type": "AdministrativeArea", "name": "苗栗縣苗栗市"},
+        {"@type": "AdministrativeArea", "name": "苗栗縣"}
+      ],
+      "sameAs": [
+        "https://buyhappy.work/B2CEo",
+        "https://lin.ee/OuiR6gV",
+        "https://www.facebook.com/groups/tzcare",
+        "https://buyhappy.work/jmmDj"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://tzm.buyhappygo.com/#website",
+      "name": "頭竹苗福利社",
+      "url": "https://tzm.buyhappygo.com/",
+      "inLanguage": "zh-Hant-TW",
+      "publisher": {"@id": "https://tzm.buyhappygo.com/#organization"},
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://tzm.buyhappygo.com/shops.html?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首頁",
+          "item": "https://tzm.buyhappygo.com/"
+        }
+      ]
+    },
+    {
+      "@type": "VideoObject",
+      "name": "頭竹苗福利社介紹短片｜頭份・竹南・苗栗在地優惠與數位福利卡",
+      "description": "快速認識頭竹苗福利社數位福利卡，一機在手查詢竹南、頭份、苗栗在地特約好店優惠。",
+      "thumbnailUrl": ["https://i.ytimg.com/vi/QCRzw3Na3d0/hqdefault.jpg"],
+      "embedUrl": "https://www.youtube-nocookie.com/embed/QCRzw3Na3d0",
+      "contentUrl": "https://www.youtube.com/shorts/QCRzw3Na3d0",
+      "uploadDate": "2026-06-23T08:00:00+08:00",
+      "publisher": {"@id": "https://tzm.buyhappygo.com/#organization"}
+    }
+  ]
 }
+</script>
+<script type="speculationrules">
+{"prefetch":[{"tag":"tzm-mpa-prefetch","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/redeem.html*"}},{"not":{"href_matches":"/app-preview.html*"}},{"not":{"selector_matches":"[target=_blank], [rel~=nofollow], [download]"}}]},"eagerness":"moderate"}]}
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-5YNZ2NS7L2"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-5YNZ2NS7L2');
+  gtag('config', 'G-5YNZ2NS7L2', {
+    page_path: window.location.pathname,
+    linker: {
+      domains: ['tzm.buyhappygo.com', 'buyhappygo.com', 'zubida.buyhappygo.com', 'yeafa70.github.io']
+    }
+  });
 </script>
 </head>
 <body>
-<!-- deploy-check: 20260623-2200 -->
+<a class="skip-link" href="#main-content">跳至主要內容</a>
 <header class="site-header">
   <div class="container nav">
     <a class="brand" href="index.html" aria-label="頭竹苗福利社首頁">
-      <span class="brand-mark"><img src="pics/logo/tzm0000.png" alt="頭竹苗福利社 Logo"></span>
+      <span class="brand-mark"><picture><source srcset="pics/logo/tzm0000.webp" type="image/webp"><img src="pics/logo/tzm0000.png" alt="頭竹苗福利社 Logo" width="42" height="42" decoding="async"></picture></span>
       <span class="brand-text"><strong>頭竹苗福利社</strong><span>頭份・竹南・苗栗在地優惠平台</span></span>
     </a>
-    <button class="menu-btn" id="menuBtn" type="button">選單</button>
-    <nav class="nav-links" id="navLinks" aria-label="主選單">
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks">選單</button>
+    <nav class="nav-links" id="navLinks" aria-label="主要網站導覽">
       <a href="card.html">福利卡</a>
       <a href="shops.html">優惠店家</a>
       <a href="merchant.html">特約商專區</a>
       <a href="company.html">企業合作</a>
       <a href="about.html">關於我們</a>
       <a href="news.html">最新消息</a>
-      <a class="btn btn-primary" href="card.html">領取數位福利卡</a>
+      <a class="btn btn-primary" href="card.html" data-ga-event="lead_generation_click" data-ga-category="conversion" data-ga-section="header_nav" data-ga-cta="領取數位福利卡">領取數位福利卡</a>
     </nav>
   </div>
 </header>
 
-<main id="main">
+<main id="main-content">
   <div class="page-shell">
     <div class="container">
       <section class="hero-wrap">
@@ -72,14 +143,18 @@
             <h1>頭竹苗福利社<span>頭份・竹南・苗栗在地優惠平台</span></h1>
             <p>整合頭份、竹南、苗栗在地店家優惠，讓你更方便找到生活好店、福利好康與企業合作資源。</p>
             <div class="hero-actions">
-              <a class="btn btn-primary" href="card.html">領取數位福利卡</a>
-              <a class="btn btn-soft" href="merchant.html">店家合作</a>
+              <a class="btn btn-primary" href="card.html" data-ga-event="lead_generation_click" data-ga-category="conversion" data-ga-section="home_hero" data-ga-cta="領取數位福利卡">領取數位福利卡</a>
+              <a class="btn btn-soft" href="merchant.html" data-ga-event="merchant_interest_click" data-ga-section="home_hero" data-ga-cta="店家合作">店家合作</a>
             </div>
             <p class="hero-note">一機在手，優惠隨時有。支持在地好店，也讓日常生活更有感。</p>
           </div>
-          <div class="hero-video-card" aria-label="頭竹苗福利社介紹短片">
+          <div class="hero-video-card">
             <div class="shorts-frame">
-              <iframe src="https://www.youtube-nocookie.com/embed/QCRzw3Na3d0" title="頭竹苗福利社介紹短片" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+              <button type="button" class="yt-lite" data-yt-id="QCRzw3Na3d0" data-yt-title="頭竹苗福利社介紹短片" data-yt-section="home_hero" aria-label="播放影片：頭竹苗福利社介紹短片">
+                <img src="https://i.ytimg.com/vi/QCRzw3Na3d0/hqdefault.jpg" alt="頭竹苗福利社介紹短片預覽圖" width="480" height="360" fetchpriority="high" decoding="async">
+                <span class="yt-lite-play" aria-hidden="true"></span>
+                <span class="yt-lite-badge" aria-hidden="true">▶ 點擊播放福利社短片介紹</span>
+              </button>
             </div>
           </div>
         </div>
@@ -148,7 +223,7 @@
     </div>
   </section>
 
-  <section class="section section-tight">
+  <section class="section section-tight deferred-section">
     <div class="container">
       <div class="section-head center">
         <h2>服務入口</h2>
@@ -158,30 +233,30 @@
           <div class="service-inner">
             <div>
               <div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/><path d="M7 15h4"/></svg></div>
-              <div class="service-title">領取數位福利卡</div>
+              <h3 class="service-title">領取數位福利卡</h3>
               <div class="service-sub">數位領卡，享受在地優惠與生活好康</div>
             </div>
-            <div class="service-actions"><a class="btn" href="card.html">立即領卡</a></div>
+            <div class="service-actions"><a class="btn" href="card.html" data-ga-event="lead_generation_click" data-ga-category="conversion" data-ga-section="home_services" data-ga-cta="立即領卡">立即領卡</a></div>
           </div>
         </article>
         <article class="service-card sage">
           <div class="service-inner">
             <div>
               <div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 12 3 3a2 2 0 0 0 3 0l4-4"/><path d="M3 10l4-4 4 4-4 4-4-4Z"/><path d="m13 10 4-4 4 4-4 4-4-4Z"/></svg></div>
-              <div class="service-title">店家合作</div>
+              <h3 class="service-title">店家合作</h3>
               <div class="service-sub">加入特約，讓更多鄉親看見你的優惠</div>
             </div>
-            <div class="service-actions"><a class="btn" href="merchant.html">立即洽談</a></div>
+            <div class="service-actions"><a class="btn" href="merchant.html" data-ga-event="merchant_interest_click" data-ga-section="home_services" data-ga-cta="立即洽談">立即洽談</a></div>
           </div>
         </article>
         <article class="service-card clay">
           <div class="service-inner">
             <div>
               <div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V8l8-4 8 4v12"/><path d="M9 20v-4h6v4"/><path d="M8 10h.01"/><path d="M12 10h.01"/><path d="M16 10h.01"/><path d="M8 13h.01"/><path d="M12 13h.01"/><path d="M16 13h.01"/></svg></div>
-              <div class="service-title">特約公司</div>
+              <h3 class="service-title">特約公司</h3>
               <div class="service-sub">企業福利整合與在地生活資源導入</div>
             </div>
-            <div class="service-actions"><a class="btn" href="company.html">了解更多</a></div>
+            <div class="service-actions"><a class="btn" href="company.html" data-ga-event="company_interest_click" data-ga-section="home_services" data-ga-cta="了解更多">了解更多</a></div>
           </div>
         </article>
       </div>
@@ -201,6 +276,7 @@
       <div class="footer-links">
         <a href="card.html">福利卡領取</a>
         <a href="shops.html">優惠店家</a>
+        <a href="app.html">手機版福利卡</a>
         <a href="merchant.html">特約商專區</a>
         <a href="company.html">企業合作</a>
       </div>
@@ -208,24 +284,24 @@
     <div>
       <h4>官方連結</h4>
       <div class="footer-links">
-        <a href="https://buyhappy.work/B2CEo" target="_blank" rel="noopener">Facebook 粉專</a><a href="https://lin.ee/OuiR6gV" target="_blank" rel="noopener">官方 LINE</a><a href="https://www.facebook.com/groups/tzcare" target="_blank" rel="noopener">FB 社團｜我是竹南人</a><a href="https://buyhappy.work/jmmDj" target="_blank" rel="noopener" data-ga-event="footer_tiktok_click" data-ga-section="footer" data-ga-cta="TikTok">TikTok</a>
+        <a href="https://buyhappy.work/B2CEo" target="_blank" rel="noopener" data-ga-event="social_click" data-ga-section="footer" data-ga-cta="Facebook 粉專">Facebook 粉專</a>
+        <a href="https://lin.ee/OuiR6gV" target="_blank" rel="noopener" data-ga-event="lead_generation_click" data-ga-category="conversion" data-ga-section="footer" data-ga-cta="官方 LINE">官方 LINE</a>
+        <a href="https://www.facebook.com/groups/tzcare" target="_blank" rel="noopener" data-ga-event="social_click" data-ga-section="footer" data-ga-cta="我是竹南人社團">FB 社團｜我是竹南人</a>
+        <a href="https://buyhappy.work/jmmDj" target="_blank" rel="noopener" data-ga-event="footer_tiktok_click" data-ga-section="footer" data-ga-cta="TikTok">TikTok</a>
       </div>
     </div>
   </div>
 </footer>
 
-<button class="backtop" type="button" data-backtop>上</button>
-<div class="modal" id="shopModal" aria-hidden="true">
-  <div class="modal-card">
-    <div class="modal-head">
-      <div><h3 id="modalTitle">店家資訊</h3><p id="modalMeta"></p></div>
-      <button class="close" type="button" id="modalClose">X</button>
-    </div>
-    <div class="modal-body" id="modalBody"></div>
+<button class="backtop" type="button" data-backtop aria-label="回到頁面頂端" hidden>回到頂端</button>
+<dialog class="shop-dialog" id="shopModal" closedby="any" aria-labelledby="modalTitle">
+  <div class="modal-head">
+    <div><h1 id="modalTitle" class="dialog-title">店家資訊</h1><p id="modalMeta"></p></div>
+    <form method="dialog"><button class="close" type="submit" value="close" id="modalClose" aria-label="關閉店家資訊">×</button></form>
   </div>
-</div>
-<script src="main.js?v=logo-video-20260701-3"></script>
-<script src="shops.js?v=20261029-phone-link-fix"></script>
+  <div class="modal-body" id="modalBody"></div>
+</dialog>
+<script defer src="main.js?v=20261129"></script>
+<script defer src="shops.js?v=20261129"></script>
 </body>
 </html>
-

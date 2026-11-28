@@ -3,13 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>手機福利卡｜頭竹苗福利社</title>
-<meta name="description" content="頭竹苗福利社手機版福利卡入口，可查詢優惠店家、收藏店家與查看本機使用紀錄。">
+<title>手機版數位福利卡｜收藏店家與使用紀錄｜頭竹苗福利社</title>
+<meta name="description" content="頭竹苗福利社手機版數位福利卡入口，可即時搜尋頭份、竹南、苗栗特約優惠店家、本機收藏常用好店並查看優惠使用確認紀錄。">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://tzm.buyhappygo.com/app.html">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://script.google.com">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="頭竹苗福利社">
-<meta property="og:title" content="手機福利卡｜頭竹苗福利社">
-<meta property="og:description" content="頭竹苗福利社手機版福利卡入口，可查詢優惠店家、收藏店家與查看本機使用紀錄。">
+<meta property="og:title" content="手機版數位福利卡｜收藏店家與使用紀錄｜頭竹苗福利社">
+<meta property="og:description" content="頭竹苗福利社手機版數位福利卡入口，可即時搜尋頭份、竹南、苗栗特約優惠店家、本機收藏常用好店並查看優惠使用確認紀錄。">
 <meta property="og:url" content="https://tzm.buyhappygo.com/app.html">
 <meta property="og:image" content="https://tzm.buyhappygo.com/pics/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -18,32 +23,68 @@
 <meta property="og:locale" content="zh_TW">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#4B2E4F">
-<!-- app-detail-modal-version: 20260703-custom-quick-icons-1 -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://tzm.buyhappygo.com/app.html#webapp",
+      "name": "頭竹苗福利社手機版福利卡",
+      "url": "https://tzm.buyhappygo.com/app.html",
+      "applicationCategory": "LifestyleApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "zh-Hant-TW",
+      "publisher": {"@id": "https://tzm.buyhappygo.com/#organization"},
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "TWD"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "首頁", "item": "https://tzm.buyhappygo.com/"},
+        {"@type": "ListItem", "position": 2, "name": "手機版福利卡", "item": "https://tzm.buyhappygo.com/app.html"}
+      ]
+    }
+  ]
+}
+</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-5YNZ2NS7L2"></script>
 <script>
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag("js", new Date());
-gtag("config", "G-5YNZ2NS7L2");
+gtag("config", "G-5YNZ2NS7L2", {
+  page_path: window.location.pathname,
+  linker: {
+    domains: ["tzm.buyhappygo.com", "buyhappygo.com", "zubida.buyhappygo.com", "yeafa70.github.io"]
+  }
+});
 </script>
 <style>
 :root{
   --purple:#4B2E4F;
   --purple-dark:#38213D;
   --sage:#7D8F72;
-  --sage-dark:#667A5C;
+  --sage-dark:#5A6D51;
   --clay:#C68873;
+  --clay-dark:#9B5847;
   --surface:#FFFFFF;
   --surface-soft:#FAF7F2;
   --bg:#F3EEE7;
   --ink:#241F26;
-  --text:#5C5360;
-  --muted:#817784;
+  --text:#524A56;
+  --muted:#675F6B;
   --line:rgba(75,46,79,.12);
   --shadow:0 16px 38px rgba(75,46,79,.14);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: no-preference){
+  html{scroll-behavior:smooth}
+}
 body{
   margin:0;
   color:var(--ink);
@@ -54,8 +95,24 @@ body{
     linear-gradient(145deg,#F3EEE7 0%,#FAF7F2 54%,#E9E2DA 100%);
 }
 a{text-decoration:none;color:inherit}
-button,input{font:inherit}
-img{display:block;max-width:100%}
+button,input,select{font:inherit}
+img{display:block;max-width:100%;height:auto}
+search{display:block}
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position:absolute !important;
+  clip-path:inset(50%) !important;
+  overflow:hidden !important;
+  width:1px !important;
+  height:1px !important;
+  margin:-1px !important;
+  padding:0 !important;
+  border:0 !important;
+  white-space:nowrap !important;
+}
+:where(a:any-link, button, input, select):focus-visible {
+  outline:3px solid var(--clay-dark);
+  outline-offset:2px;
+}
 .desktop-stage{
   min-height:100svh;
   display:grid;
@@ -72,7 +129,7 @@ img{display:block;max-width:100%}
   line-height:1.08;
 }
 .desktop-copy p{
-  margin:0;
+  margin:0 0 18px;
   color:var(--text);
   font-size:18px;
   line-height:1.8;
@@ -85,6 +142,15 @@ img{display:block;max-width:100%}
   color:var(--purple);
   background:rgba(255,255,255,.74);
   border:1px solid rgba(75,46,79,.12);
+  font-weight:900;
+}
+.desktop-back{
+  display:inline-flex;
+  align-items:center;
+  padding:10px 16px;
+  border-radius:8px;
+  background:var(--purple);
+  color:#fff;
   font-weight:900;
 }
 .phone-shell{
@@ -127,6 +193,7 @@ img{display:block;max-width:100%}
   border:1px solid rgba(75,46,79,.10);
   box-shadow:0 10px 20px rgba(75,46,79,.22);
 }
+.brand-mark picture{display:contents}
 .brand-mark img{
   width:100%;
   height:100%;
@@ -143,6 +210,7 @@ img{display:block;max-width:100%}
   color:var(--purple);
   font-weight:950;
   box-shadow:0 8px 20px rgba(75,46,79,.10);
+  cursor:pointer;
 }
 .screen{display:none;padding-bottom:92px}
 .screen.active{display:block}
@@ -156,7 +224,7 @@ img{display:block;max-width:100%}
   color:#fff;
   background:
     radial-gradient(circle at 92% 12%,rgba(255,255,255,.20),transparent 26%),
-    linear-gradient(135deg,#4B2E4F 0%,#765184 56%,#7D8F72 100%);
+    linear-gradient(135deg,#4B2E4F 0%,#765184 56%,#5A6D51 100%);
   box-shadow:var(--shadow);
 }
 .welfare-card::after{
@@ -174,23 +242,24 @@ img{display:block;max-width:100%}
   z-index:1;
   display:flex;
   justify-content:space-between;
-  color:rgba(255,255,255,.78);
+  color:rgba(255,255,255,.84);
   font-size:12px;
   font-weight:900;
   letter-spacing:.04em;
 }
-.welfare-card h1{
+.welfare-card .card-heading{
   position:relative;
   z-index:1;
   margin:22px 0 6px;
   font-size:28px;
+  font-weight:900;
   line-height:1.15;
 }
 .welfare-card p{
   position:relative;
   z-index:1;
   margin:0;
-  color:rgba(255,255,255,.86);
+  color:rgba(255,255,255,.90);
   font-size:14px;
   font-weight:800;
 }
@@ -211,12 +280,12 @@ img{display:block;max-width:100%}
   font-weight:950;
 }
 .card-actions .primary{background:#fff;color:var(--purple)}
-.card-actions .ghost{border:1px solid rgba(255,255,255,.34);color:#fff}
+.card-actions .ghost{border:1px solid rgba(255,255,255,.40);color:#fff}
 .notice{
   margin:0 18px 14px;
   padding:12px;
   border-radius:16px;
-  background:rgba(255,255,255,.70);
+  background:rgba(255,255,255,.78);
   border:1px solid rgba(75,46,79,.08);
   color:var(--muted);
   font-size:12px;
@@ -231,7 +300,7 @@ img{display:block;max-width:100%}
   margin:0 18px 12px;
   padding:10px 12px;
   border-radius:14px;
-  background:rgba(255,255,255,.74);
+  background:rgba(255,255,255,.78);
   border:1px solid rgba(75,46,79,.10);
 }
 .app-data-status{
@@ -249,10 +318,9 @@ img{display:block;max-width:100%}
   padding:8px 10px;
   font-size:12px;
   font-weight:950;
+  cursor:pointer;
 }
-.app-resync-btn:disabled{
-  opacity:.62;
-}
+.app-resync-btn:disabled{opacity:.62}
 .quick-grid{
   display:grid;
   grid-template-columns:repeat(3,1fr);
@@ -266,7 +334,7 @@ img{display:block;max-width:100%}
   place-items:center;
   align-content:center;
   gap:7px;
-  padding:11px 8px 10px;
+  padding:12px 8px 10px;
   border-radius:18px;
   background:
     radial-gradient(circle at 78% 14%,rgba(255,255,255,.84),transparent 28%),
@@ -310,9 +378,6 @@ img{display:block;max-width:100%}
 }
 .quick-item svg .icon-bg{opacity:.13}
 .quick-item svg .icon-fill{opacity:.22}
-.quick-item{
-  padding-top:12px;
-}
 .tabbar svg,
 .iconbox svg{
   width:26px;
@@ -332,7 +397,7 @@ img{display:block;max-width:100%}
 .quick-item:nth-child(5)::before{background:rgba(75,46,79,.10)}
 .quick-item:nth-child(2),
 .quick-item:nth-child(4){
-  color:var(--clay);
+  color:var(--clay-dark);
   background:linear-gradient(145deg,#fff,#F8EEE9);
 }
 .quick-item:nth-child(2)::before,
@@ -358,6 +423,7 @@ img{display:block;max-width:100%}
   color:var(--muted);
   font-size:12px;
   font-weight:900;
+  cursor:pointer;
 }
 .shop-list{
   display:grid;
@@ -370,7 +436,7 @@ img{display:block;max-width:100%}
   gap:12px;
   padding:12px;
   border-radius:18px;
-  background:rgba(255,255,255,.86);
+  background:rgba(255,255,255,.88);
   border:1px solid rgba(75,46,79,.08);
   box-shadow:0 8px 20px rgba(75,46,79,.07);
 }
@@ -401,7 +467,7 @@ img{display:block;max-width:100%}
 }
 .offer{
   margin:0;
-  color:var(--clay);
+  color:var(--clay-dark);
   font-size:13px;
   line-height:1.5;
   font-weight:900;
@@ -413,7 +479,7 @@ img{display:block;max-width:100%}
 }
 .shop-actions a,
 .shop-actions button{
-  min-height:34px;
+  min-height:36px;
   padding:7px 10px;
   border-radius:10px;
   border:1px solid rgba(75,46,79,.14);
@@ -421,8 +487,9 @@ img{display:block;max-width:100%}
   color:var(--purple);
   font-size:12px;
   font-weight:950;
+  cursor:pointer;
 }
-.shop-actions .use{background:var(--sage);border-color:var(--sage);color:#fff}
+.shop-actions .use{background:var(--sage-dark);border-color:var(--sage-dark);color:#fff}
 .shop-actions .fav.active{background:var(--purple);border-color:var(--purple);color:#fff}
 .filters{
   display:grid;
@@ -439,7 +506,7 @@ img{display:block;max-width:100%}
   height:44px;
   padding:0 14px;
   border-radius:14px;
-  border:1px solid rgba(75,46,79,.12);
+  border:1px solid rgba(75,46,79,.14);
   background:#fff;
   color:var(--ink);
   font-weight:800;
@@ -458,7 +525,7 @@ img{display:block;max-width:100%}
   height:42px;
   padding:0 34px 0 12px;
   border-radius:13px;
-  border:1px solid rgba(75,46,79,.12);
+  border:1px solid rgba(75,46,79,.14);
   background:#fff;
   color:var(--ink);
   font-weight:850;
@@ -467,7 +534,7 @@ img{display:block;max-width:100%}
   margin:0 18px;
   padding:18px;
   border-radius:18px;
-  background:rgba(255,255,255,.74);
+  background:rgba(255,255,255,.78);
   color:var(--muted);
   text-align:center;
   font-weight:850;
@@ -479,7 +546,7 @@ img{display:block;max-width:100%}
   gap:12px;
   padding:13px;
   border-radius:18px;
-  background:rgba(255,255,255,.86);
+  background:rgba(255,255,255,.88);
   border:1px solid rgba(75,46,79,.08);
 }
 .iconbox{
@@ -518,27 +585,31 @@ img{display:block;max-width:100%}
   color:var(--muted);
   font-size:11px;
   font-weight:950;
+  cursor:pointer;
 }
 .tabbar button.active{color:var(--purple)}
-.shop-modal{
-  position:fixed;
-  inset:0;
-  z-index:120;
-  display:none;
-  align-items:end;
-  justify-content:center;
-  padding:18px 12px max(18px,env(safe-area-inset-bottom));
-  background:rgba(36,31,38,.44);
-  backdrop-filter:blur(8px);
+
+/* Native <dialog> Modal + Scroll Containment */
+dialog:modal{
+  overscroll-behavior:contain;
 }
-.shop-modal.active{display:flex}
-.shop-modal-panel{
-  width:min(390px,100%);
-  max-height:min(78svh,680px);
-  overflow:auto;
-  border-radius:24px 24px 18px 18px;
+dialog::backdrop{
+  overflow:hidden;
+  overscroll-behavior:contain;
+  background:rgba(36,31,38,.48);
+  backdrop-filter:blur(6px);
+}
+dialog.shop-modal-dialog{
+  width:min(390px, calc(100% - 24px));
+  max-height:min(82dvh, 680px);
+  margin:auto;
+  padding:0;
+  border:0;
+  border-radius:24px;
   background:#fff;
+  color:var(--ink);
   box-shadow:0 24px 70px rgba(36,31,38,.28);
+  overflow:auto;
 }
 .shop-modal-head{
   position:sticky;
@@ -550,15 +621,17 @@ img{display:block;max-width:100%}
   background:rgba(255,255,255,.92);
   backdrop-filter:blur(10px);
 }
+.shop-modal-head form{margin:0}
 .modal-close{
   width:42px;
   height:42px;
-  border:1px solid rgba(75,46,79,.12);
+  border:1px solid rgba(75,46,79,.14);
   border-radius:14px;
   background:#fff;
   color:var(--purple);
   font-size:22px;
   font-weight:800;
+  cursor:pointer;
 }
 .shop-modal-body{padding:0 18px 20px}
 .modal-shop-main{
@@ -578,7 +651,7 @@ img{display:block;max-width:100%}
   border:1px solid rgba(75,46,79,.08);
 }
 .modal-shop-logo img{width:100%;height:100%;object-fit:contain}
-.modal-shop-main h2{
+.modal-shop-main h1{
   margin:0 0 8px;
   color:var(--ink);
   font-size:22px;
@@ -590,7 +663,7 @@ img{display:block;max-width:100%}
   border-left:5px solid var(--clay);
   border-radius:16px;
   background:#F8F0EA;
-  color:#A65F55;
+  color:var(--clay-dark);
   font-size:17px;
   line-height:1.55;
   font-weight:950;
@@ -617,6 +690,7 @@ img{display:block;max-width:100%}
   line-height:1.55;
 }
 .modal-info strong{color:var(--purple-dark)}
+.modal-info a{color:var(--purple);text-decoration:underline;font-weight:900}
 .modal-links{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
@@ -628,7 +702,7 @@ img{display:block;max-width:100%}
   min-height:42px;
   padding:10px;
   border-radius:12px;
-  border:1px solid rgba(75,46,79,.13);
+  border:1px solid rgba(75,46,79,.14);
   background:#fff;
   color:var(--purple);
   font-size:13px;
@@ -636,8 +710,8 @@ img{display:block;max-width:100%}
 }
 .modal-links .modal-use{
   grid-column:1/-1;
-  background:var(--sage);
-  border-color:var(--sage);
+  background:var(--sage-dark);
+  border-color:var(--sage-dark);
   color:#fff;
 }
 @media (max-width:860px){
@@ -651,27 +725,28 @@ img{display:block;max-width:100%}
 </style>
 </head>
 <body>
-<main class="desktop-stage">
+<main class="desktop-stage" id="main-content">
   <section class="desktop-copy">
     <span class="tag">手機版入口</span>
     <h1>像 App 一樣使用福利卡</h1>
-    <p>這頁是頭竹苗福利社的手機版入口。桌機版官網維持原本樣子，手機使用者可以用更像 App 的方式查優惠、收藏店家與查看本機使用紀錄。</p>
+    <p>這頁是頭竹苗福利社的手機版入口。桌機版官網維持完整資訊架構，手機使用者可以用更像 App 的方式查優惠、收藏店家與查看本機使用紀錄。</p>
+    <a class="desktop-back" href="index.html">返回官網首頁</a>
   </section>
 
   <section class="phone-shell" aria-label="手機福利卡畫面">
     <div class="app">
       <header class="app-header">
-        <div class="brand">
-          <div class="brand-mark"><img src="pics/logo/tzm0000.png" alt="頭竹苗福利社 Logo"></div>
+        <a class="brand" href="index.html" aria-label="返回頭竹苗福利社首頁">
+          <div class="brand-mark"><picture><source srcset="pics/logo/tzm0000.webp" type="image/webp"><img src="pics/logo/tzm0000.png" alt="頭竹苗福利社 Logo" width="42" height="42" decoding="async"></picture></div>
           <div><strong>頭竹苗福利社</strong><span>在地好康・便利生活</span></div>
-        </div>
+        </a>
         <button class="small-btn" type="button" data-screen="history" aria-label="查看使用紀錄">↺</button>
       </header>
 
       <section class="screen active" id="screen-home">
         <article class="welfare-card">
           <div class="card-label"><span>Tou Zhu Miao Card</span><span>FREE</span></div>
-          <h1>頭竹苗福利卡</h1>
+          <div class="card-heading">頭竹苗福利卡</div>
           <p>一機在手，優惠隨時有。查詢店家、收藏優惠、出示頁面即可使用。</p>
           <div class="card-actions">
             <a class="primary" href="#screen-shops" data-screen="shops">找優惠</a>
@@ -688,11 +763,11 @@ img{display:block;max-width:100%}
             <svg viewBox="0 0 48 48" aria-hidden="true"><rect class="icon-bg" x="8" y="13" width="32" height="25" rx="5"/><path d="M10 18h28l-2-8H12z"/><path d="M11 18c0 3 2.1 5 4.7 5s4.3-2 4.3-5c0 3 2.1 5 4.7 5s4.3-2 4.3-5c0 3 2.1 5 4.7 5S38 21 38 18"/><path d="M14 24v14h20V24"/><path d="M20 38V28h8v10"/></svg>
             特約店家
           </a>
-          <a class="quick-item" href="shops.html?category=美食飲品">
+          <a class="quick-item" href="shops.html?category=美食飲品" data-quick-category="美食飲品">
             <svg viewBox="0 0 48 48" aria-hidden="true"><circle class="icon-bg" cx="24" cy="27" r="14"/><path d="M13 27c2.4 5.8 6.1 8.7 11 8.7S32.6 32.8 35 27"/><path d="M15 27h18"/><path d="M17 12v10"/><path d="M22 12v10"/><path d="M17 17h5"/><path d="M33 12v24"/></svg>
             美食飲品
           </a>
-          <a class="quick-item" href="shops.html?category=零售購物">
+          <a class="quick-item" href="shops.html?category=零售購物" data-quick-category="零售購物">
             <svg viewBox="0 0 48 48" aria-hidden="true"><path class="icon-bg" d="M13 18h22l-2 22H15z"/><path d="M13 18h22l-2 22H15z"/><path d="M18 18a6 6 0 0 1 12 0"/><path d="M18 24h12"/><path d="M20 31h8"/></svg>
             購物生活
           </a>
@@ -704,7 +779,7 @@ img{display:block;max-width:100%}
             <svg viewBox="0 0 48 48" aria-hidden="true"><path class="icon-bg" d="M24 8l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/><path d="M24 8l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/><path d="M36 28l1.6 4.4L42 34l-4.4 1.6L36 40l-1.6-4.4L30 34l4.4-1.6z"/><path d="M14 30l1 2.8 2.8 1-2.8 1-1 2.8-1-2.8-2.8-1 2.8-1z"/></svg>
             美容美體
           </a>
-          <a class="quick-item" href="https://lin.ee/OuiR6gV">
+          <a class="quick-item" href="https://lin.ee/OuiR6gV" target="_blank" rel="noopener">
             <svg viewBox="0 0 48 48" aria-hidden="true"><path class="icon-bg" d="M9 12h30v21H18l-9 7z"/><path d="M9 12h30v21H18l-9 7z"/><path d="M17 21h14"/><path d="M17 27h10"/><path d="M34 18v7"/></svg>
             官方 LINE
           </a>
@@ -715,19 +790,22 @@ img{display:block;max-width:100%}
 
       <section class="screen" id="screen-shops">
         <div class="section-head"><h2>優惠店家</h2><span id="shopCount">載入中</span></div>
-        <div class="filters">
-          <div class="filter-row">
-            <div class="filter-field">
-              <label for="categoryFilter">分類</label>
-              <select id="categoryFilter"><option value="">全部</option></select>
+        <search aria-label="搜尋與篩選店家">
+          <div class="filters">
+            <div class="filter-row">
+              <div class="filter-field">
+                <label for="categoryFilter">分類</label>
+                <select id="categoryFilter"><option value="">全部</option></select>
+              </div>
+              <div class="filter-field">
+                <label for="areaFilter">地區</label>
+                <select id="areaFilter"><option value="">全部</option></select>
+              </div>
             </div>
-            <div class="filter-field">
-              <label for="areaFilter">地區</label>
-              <select id="areaFilter"><option value="">全部</option></select>
-            </div>
+            <label class="visually-hidden" for="shopSearch">搜尋店名或優惠關鍵字</label>
+            <input id="shopSearch" type="search" placeholder="搜尋店名或優惠關鍵字...">
           </div>
-          <input id="shopSearch" type="search" placeholder="搜尋店名或優惠關鍵字...">
-        </div>
+        </search>
         <div class="shop-list" id="shopList"></div>
       </section>
 
@@ -743,33 +821,38 @@ img{display:block;max-width:100%}
       </section>
 
       <nav class="tabbar" aria-label="手機底部導覽">
-        <button class="active" type="button" data-screen="home"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7"/><path d="M6 10v10h12V10"/></svg><span>首頁</span></button>
-        <button type="button" data-screen="shops"><svg viewBox="0 0 24 24"><path d="M4 10h16l-1-5H5z"/><path d="M6 10v9h12v-9"/></svg><span>店家</span></button>
-        <button type="button" data-screen="favorites"><svg viewBox="0 0 24 24"><path d="M20 8c0 6-8 11-8 11S4 14 4 8a4 4 0 0 1 8-2 4 4 0 0 1 8 2z"/></svg><span>收藏</span></button>
-        <button type="button" data-screen="history"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6"/><path d="M4 4v5h5"/><path d="M12 7v5l3 2"/></svg><span>紀錄</span></button>
+        <button class="active" type="button" data-screen="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7"/><path d="M6 10v10h12V10"/></svg><span>首頁</span></button>
+        <button type="button" data-screen="shops"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16l-1-5H5z"/><path d="M6 10v9h12v-9"/></svg><span>店家</span></button>
+        <button type="button" data-screen="favorites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 8c0 6-8 11-8 11S4 14 4 8a4 4 0 0 1 8-2 4 4 0 0 1 8 2z"/></svg><span>收藏</span></button>
+        <button type="button" data-screen="history"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6"/><path d="M4 4v5h5"/><path d="M12 7v5l3 2"/></svg><span>紀錄</span></button>
       </nav>
     </div>
   </section>
 </main>
 
-<div class="shop-modal" id="shopModal" aria-hidden="true">
-  <div class="shop-modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalShopName">
-    <div class="shop-modal-head">
-      <button class="modal-close" id="shopModalClose" type="button" aria-label="關閉店家資訊">×</button>
-    </div>
-    <div class="shop-modal-body" id="shopModalBody"></div>
+<dialog class="shop-modal-dialog" id="shopModal" closedby="any" aria-labelledby="modalShopName">
+  <div class="shop-modal-head">
+    <form method="dialog"><button class="modal-close" id="shopModalClose" type="submit" value="close" aria-label="關閉店家資訊">×</button></form>
   </div>
-</div>
+  <div class="shop-modal-body" id="shopModalBody"></div>
+</dialog>
 
 <script>
 const APP_KEYS = {
   favorites: "tzm_favorite_shops",
   history: "tzm_redeem_logs"
 };
-const DEFAULT_LOGO = "pics/logo/tzm0000.png";
+const DEFAULT_LOGO = "pics/logo/tzm0000.webp";
+const FALLBACK_LOGO_PNG = "pics/logo/tzm0000.png";
+const KNOWN_MISSING_LOGOS = new Set([
+  "pics/logo/tzm0006.webp",
+  "pics/logo/tzm0067.webp",
+  "pics/logo/tzm0074.webp",
+  "pics/logo/tzm0075.webp"
+]);
 const SHOPS_API_URL = "https://script.google.com/macros/s/AKfycbzTQNG4GSWTSSLOI5hw37B-CnsYUjJObX2CxXEz_nrT541VjPgUune4_ywxnCb91jyn/exec?action=shops";
 const SHOPS_FALLBACK_URL = "shops.json";
-const APP_DATA_VERSION = "20260709-app-live-data-fix";
+const APP_DATA_VERSION = "20261129-app-mwg";
 const FEATURED_SHOP_MATCHERS = [
   { label: "丘森茶室", tests: ["丘森茶室"] },
   { label: "Café32", tests: ["Café32", "Cafe32"] },
@@ -826,9 +909,9 @@ let searchTrackTimer = null;
 document.addEventListener("DOMContentLoaded", initApp);
 
 async function initApp() {
-  console.log("app.html data version:", APP_DATA_VERSION);
   bindNavigation();
   bindActions();
+  bindModalDelegation();
   await loadShops();
   trackEvent("app_page_ready", {
     screen_name: "home",
@@ -836,6 +919,69 @@ async function initApp() {
     favorite_count: state.favorites.length,
     history_count: state.history.length
   });
+}
+
+function parseContactFields(rawPhone, rawLineUrl, rawLineId, rawWebsiteUrl) {
+  let phone = "";
+  let lineUrl = String(rawLineUrl || "").trim();
+  let lineId = String(rawLineId || "").trim();
+  let websiteUrl = String(rawWebsiteUrl || "").trim();
+  const val = String(rawPhone || "").trim();
+  if (!val) return { phone, lineUrl, lineId, websiteUrl };
+
+  if (/^https?:\/\//i.test(val)) {
+    if (/lin\.ee|line\.me/i.test(val)) {
+      if (!lineUrl) lineUrl = val;
+    } else if (!websiteUrl) {
+      websiteUrl = val;
+    }
+    return { phone, lineUrl, lineId, websiteUrl };
+  }
+
+  const parts = val.split(/[\/／]+/).map(item => item.trim()).filter(Boolean);
+  for (const part of parts) {
+    if (/^@[a-z0-9._-]+$/i.test(part)) {
+      lineId = part;
+      if (!lineUrl) lineUrl = `https://line.me/R/ti/p/${encodeURIComponent(part)}`;
+      continue;
+    }
+    const linePrefixMatch = part.match(/^(?:line\s*id|id)\s*[:：]?\s*(.+)$/i);
+    if (linePrefixMatch) {
+      lineId = linePrefixMatch[1].trim();
+      continue;
+    }
+    if (/[a-z]/i.test(part)) {
+      lineId = part;
+      continue;
+    }
+    const digits = part.replace(/\D/g, "");
+    if (/^9\d{8}$/.test(digits)) {
+      const full = "0" + digits;
+      phone = `${full.slice(0, 4)}-${full.slice(4, 7)}-${full.slice(7)}`;
+    } else if (/^09\d{8}$/.test(digits)) {
+      phone = `${digits.slice(0, 4)}-${digits.slice(4, 7)}-${digits.slice(7)}`;
+    } else if (/^37\d{6}$/.test(digits)) {
+      phone = `037-${digits.slice(2)}`;
+    } else if (/^037\d{6}$/.test(digits)) {
+      phone = `037-${digits.slice(3)}`;
+    } else if (/^0\d{8,9}$/.test(digits)) {
+      phone = part;
+    } else if (!phone) {
+      phone = part;
+    }
+  }
+  return { phone, lineUrl, lineId, websiteUrl };
+}
+
+function normalizeAppShop(shop) {
+  const contact = parseContactFields(shop.phone, shop.line_url, shop.line_id, shop.website_url);
+  return {
+    ...shop,
+    phone: contact.phone,
+    line_id: contact.lineId,
+    line_url: contact.lineUrl,
+    website_url: contact.websiteUrl
+  };
 }
 
 async function loadShops() {
@@ -846,33 +992,20 @@ async function loadShops() {
     if (!staticData || !Array.isArray(staticData.shops)) throw new Error("shops.json 回傳格式不正確");
     applyShopDataToApp(staticData, "shops_json_static");
     updateAppDataStatus("資料來源：快速資料｜正在同步即時資料...");
-    console.log("✅ app.html shops.json loaded", {
-      count: state.shops.length,
-      updated_at: staticData.updated_at
-    });
   } catch (error) {
     console.warn("app shops.json 載入失敗：", error);
   }
 
   try {
-    const apiData = await fetchJson(SHOPS_API_URL, 15000);
+    const apiData = await fetchJson(withCacheBuster(SHOPS_API_URL), 15000);
     if (!apiData || !Array.isArray(apiData.shops)) throw new Error("GAS API 回傳格式不正確");
     applyShopDataToApp(apiData, "gas_api_live");
-    updateAppDataStatus(apiData.updated_at
-      ? "資料來源：即時資料｜更新時間：" + apiData.updated_at
-      : "資料來源：即時資料"
-    );
-    console.log("✅ app.html GAS API loaded and applied", {
-      count: state.shops.length,
-      updated_at: apiData.updated_at
-    });
+    updateAppDataStatus(apiData.updated_at ? "資料來源：即時資料｜更新時間：" + apiData.updated_at : "資料來源：即時資料");
   } catch (error) {
-    console.warn("⚠️ app.html GAS API failed, keep static shops.json", error);
-    updateAppDataStatus(staticData
-      ? "資料來源：快速資料｜即時同步失敗，稍後會再更新"
-      : "目前無法載入店家資料，請稍後再試。"
+    console.warn("app.html GAS API 失敗，維持靜態 shops.json：", error);
+    updateAppDataStatus(
+      staticData ? "資料來源：快速資料｜即時同步稍後更新" : "目前無法載入店家資料，請稍後再試。"
     );
-
     if (!staticData) {
       document.getElementById("featuredList").innerHTML = empty("目前無法載入店家資料。");
       document.getElementById("shopList").innerHTML = empty("目前無法載入店家資料。");
@@ -886,34 +1019,25 @@ function withCacheBuster(url) {
 }
 
 async function fetchJson(url, timeoutMs = 12000) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-
-  try {
-    const res = await fetch(withCacheBuster(url), {
-      signal: controller.signal,
-      cache: "no-store",
-      redirect: "follow"
-    });
-
-    if (!res.ok) throw new Error("HTTP " + res.status);
-    return await res.json();
-  } finally {
-    clearTimeout(timer);
-  }
+  const res = await fetch(url, {
+    signal: AbortSignal.timeout(timeoutMs),
+    cache: "no-cache",
+    redirect: "follow"
+  });
+  if (!res.ok) throw new Error("HTTP " + res.status);
+  return await res.json();
 }
 
 function applyShopDataToApp(data, source) {
   const rows = Array.isArray(data?.shops) ? data.shops : [];
-
   state.shops = rows
     .filter(shop => shop && shop.id && shop.name)
-    .filter(shop => !hasInactiveFlag(shop));
+    .filter(shop => !hasInactiveFlag(shop))
+    .map(normalizeAppShop);
   state.categories = optionValues(data?.categories, state.shops.map(shop => shop.category));
   state.areas = optionValues(data?.areas, state.shops.map(shop => shop.area), normalizeAreaLabel);
   state.dataSource = source;
   state.updatedAt = data?.updated_at || "";
-
   renderAll();
 }
 
@@ -927,8 +1051,7 @@ function hasInactiveFlag(shop) {
 
 function updateAppDataStatus(message) {
   const el = document.getElementById("appDataStatus");
-  if (!el) return;
-  el.textContent = message || "";
+  if (el) el.textContent = message || "";
 }
 
 async function resyncAppData() {
@@ -939,13 +1062,10 @@ async function resyncAppData() {
   }
   updateAppDataStatus("正在重新同步即時資料...");
   try {
-    const apiData = await fetchJson(SHOPS_API_URL, 15000);
+    const apiData = await fetchJson(withCacheBuster(SHOPS_API_URL), 15000);
     if (!apiData || !Array.isArray(apiData.shops)) throw new Error("GAS API 回傳格式不正確");
     applyShopDataToApp(apiData, "gas_api_live");
-    updateAppDataStatus(apiData.updated_at
-      ? "資料來源：即時資料｜更新時間：" + apiData.updated_at
-      : "資料來源：即時資料"
-    );
+    updateAppDataStatus(apiData.updated_at ? "資料來源：即時資料｜更新時間：" + apiData.updated_at : "資料來源：即時資料");
   } catch (error) {
     console.warn("app 重新同步失敗：", error);
     updateAppDataStatus("即時同步失敗，請稍後再試");
@@ -978,18 +1098,23 @@ function bindNavigation() {
 function bindActions() {
   document.getElementById("categoryFilter").addEventListener("change", () => {
     renderShopList();
-    trackEvent("app_filter_change", {
-      filter_type: "category",
-      filter_value: document.getElementById("categoryFilter").value || "全部",
-      result_count: filterShops(document.getElementById("shopSearch").value).length
+    const val = document.getElementById("categoryFilter").value || "全部分類";
+    trackEvent("category_filter_change", {
+      category: val,
+      filter_method: "app_select",
+      result_count: filterShops(document.getElementById("shopSearch").value).length,
+      section: "app_shops_filter"
     });
   });
   document.getElementById("areaFilter").addEventListener("change", () => {
     renderShopList();
-    trackEvent("app_filter_change", {
-      filter_type: "area",
-      filter_value: document.getElementById("areaFilter").value || "全部",
-      result_count: filterShops(document.getElementById("shopSearch").value).length
+    const rawArea = document.getElementById("areaFilter").value || "";
+    const normalizedArea = rawArea ? (rawArea === "苗栗市" ? "苗栗市" : rawArea.replace(/[鎮市鄉]$/, "")) : "全部地區";
+    trackEvent("area_filter_change", {
+      area: normalizedArea,
+      filter_method: "app_select",
+      result_count: filterShops(document.getElementById("shopSearch").value).length,
+      section: "app_shops_filter"
     });
   });
   document.getElementById("shopSearch").addEventListener("input", () => {
@@ -998,9 +1123,10 @@ function bindActions() {
     searchTrackTimer = window.setTimeout(() => {
       const keyword = document.getElementById("shopSearch").value.trim();
       if (keyword.length < 2) return;
-      trackEvent("app_shop_search", {
+      trackEvent("site_search", {
         search_term: keyword,
-        result_count: filterShops(keyword).length
+        result_count: filterShops(keyword).length,
+        section: "app_shops_directory"
       });
     }, 900);
   });
@@ -1018,15 +1144,110 @@ function bindActions() {
     renderHistory();
     trackEvent("app_history_clear", { history_count: count });
   });
-  document.getElementById("shopModalClose").addEventListener("click", closeShopDetail);
-  document.getElementById("shopModal").addEventListener("click", event => {
-    if (event.target.id === "shopModal") closeShopDetail();
-  });
-  document.addEventListener("keydown", event => {
-    if (event.key === "Escape") closeShopDetail();
-  });
   const appResyncBtn = document.getElementById("appResyncBtn");
   if (appResyncBtn) appResyncBtn.addEventListener("click", resyncAppData);
+
+  const modal = document.getElementById("shopModal");
+  if (modal) {
+    modal.addEventListener("close", () => {
+      modal.returnValue = "";
+    });
+    if (typeof HTMLDialogElement !== "undefined" && !("closedBy" in HTMLDialogElement.prototype)) {
+      modal.addEventListener("click", event => {
+        if (event.target !== modal) return;
+        const rect = modal.getBoundingClientRect();
+        const inside =
+          rect.top <= event.clientY &&
+          event.clientY <= rect.top + rect.height &&
+          rect.left <= event.clientX &&
+          event.clientX <= rect.left + rect.width;
+        if (!inside) modal.close();
+      });
+    }
+  }
+}
+
+function bindModalDelegation() {
+  document.addEventListener("click", event => {
+    const favBtn = event.target.closest("[data-fav]");
+    if (favBtn) {
+      toggleFavorite(favBtn.dataset.fav);
+      return;
+    }
+    const useLink = event.target.closest("[data-use-shop]");
+    if (useLink) {
+      const shop = findShop(useLink.dataset.useShop);
+      trackEvent("redeem_start_click", shopEventParams(shop, {
+        cta_text: "使用優惠",
+        section: `app_${currentScreenName()}`
+      }));
+      return;
+    }
+    const detailBtn = event.target.closest("[data-detail-shop]");
+    if (detailBtn) {
+      const shop = findShop(detailBtn.dataset.detailShop);
+      openShopDetail(shop);
+      trackEvent("shop_detail_click", shopEventParams(shop, {
+        cta_text: "詳情",
+        section: `app_${currentScreenName()}`
+      }));
+      return;
+    }
+    const shareBtn = event.target.closest("[data-share-shop]");
+    if (shareBtn) {
+      const shop = findShop(shareBtn.dataset.shareShop);
+      shareAppShop(shop);
+      return;
+    }
+    const extLink = event.target.closest("[data-app-ext-label]");
+    if (extLink) {
+      const shop = findShop(extLink.dataset.shopId);
+      const label = extLink.dataset.appExtLabel || "";
+      const mappedEvent =
+        label === "Google 地圖"
+          ? "shop_navigation_click"
+          : label === "電話"
+            ? "shop_phone_click"
+            : label === "LINE"
+              ? "shop_line_click"
+              : "shop_external_click";
+      trackEvent(mappedEvent, shopEventParams(shop, {
+        cta_text: label,
+        link_url: extLink.href || extLink.getAttribute("href") || "",
+        section: "app_shop_modal"
+      }));
+      return;
+    }
+    const quickCat = event.target.closest("[data-quick-category]");
+    if (quickCat) {
+      trackEvent("featured_category_click", {
+        category: quickCat.dataset.quickCategory,
+        section: "app_quick_grid"
+      });
+      return;
+    }
+    const officialLine = event.target.closest('a[href*="lin.ee/OuiR6gV"]');
+    if (officialLine) {
+      trackEvent("line_click", {
+        link_text: (officialLine.textContent || "官方 LINE").trim(),
+        link_url: officialLine.href,
+        link_type: "official_line",
+        section: "app_quick_grid"
+      });
+    }
+  });
+
+  document.addEventListener(
+    "error",
+    event => {
+      const img = event.target;
+      if (!(img instanceof HTMLImageElement)) return;
+      if (!img.closest(".shop-logo, .modal-shop-logo") || img.dataset.fallbackApplied === "1") return;
+      img.dataset.fallbackApplied = "1";
+      img.src = FALLBACK_LOGO_PNG;
+    },
+    true
+  );
 }
 
 function showScreen(name) {
@@ -1051,13 +1272,12 @@ function renderFeatured() {
   const list = getFeaturedShops();
   document.getElementById("homeCount").textContent = `${list.length} 間精選`;
   document.getElementById("featuredList").innerHTML = list.map(shopCard).join("") || empty("目前沒有推薦店家。");
-  bindCardEvents();
 }
 
 function getFeaturedShops() {
-  const selected = FEATURED_SHOP_MATCHERS.map(matcher => {
-    return state.shops.find(shop => matcher.tests.some(test => String(shop.name || "").includes(test)));
-  }).filter(Boolean);
+  const selected = FEATURED_SHOP_MATCHERS.map(matcher =>
+    state.shops.find(shop => matcher.tests.some(test => String(shop.name || "").includes(test)))
+  ).filter(Boolean);
   return selected.length ? selected : state.shops.slice(0, 4);
 }
 
@@ -1066,14 +1286,12 @@ function renderShopList() {
   const list = filterShops(q);
   document.getElementById("shopCount").textContent = `${list.length} 間`;
   document.getElementById("shopList").innerHTML = list.slice(0, 30).map(shopCard).join("") || empty("找不到符合條件的店家。");
-  bindCardEvents();
 }
 
 function renderFavorites() {
   const favoriteSet = new Set(state.favorites);
   const list = state.shops.filter(shop => favoriteSet.has(shop.id));
   document.getElementById("favoriteList").innerHTML = list.map(shopCard).join("") || empty("尚未收藏店家。點店家卡片上的「收藏」即可加入。");
-  bindCardEvents();
 }
 
 function renderHistory() {
@@ -1081,7 +1299,7 @@ function renderHistory() {
   const list = state.history.slice(0, 30);
   document.getElementById("historyList").innerHTML = list.map(item => `
     <article class="history-card">
-      <div class="iconbox"><svg viewBox="0 0 24 24"><path d="M20 7 9 18l-5-5"/></svg></div>
+      <div class="iconbox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7 9 18l-5-5"/></svg></div>
       <div>
         <strong>${esc(item.shop_name || "優惠使用紀錄")}</strong>
         <span>${formatDate(item.confirmed_at)}<br>${esc(item.offer || "")}</span>
@@ -1094,7 +1312,7 @@ function shopCard(shop) {
   const isFav = state.favorites.includes(shop.id);
   return `
     <article class="shop-card">
-      <div class="shop-logo"><img src="${esc(logoPath(shop.logo))}" alt="${esc(shop.name)}" onerror="this.onerror=null;this.src='${DEFAULT_LOGO}'"></div>
+      <div class="shop-logo"><img src="${esc(logoPath(shop.logo))}" alt="${esc(shop.name)}" width="64" height="64" loading="lazy" decoding="async"></div>
       <div class="shop-info">
         <h3>${esc(shop.name)}</h3>
         <div class="tags"><span>${esc(shop.category || "其他")}</span><span>${esc(normalizeAreaLabel(shop.area) || "頭竹苗")}</span></div>
@@ -1102,44 +1320,34 @@ function shopCard(shop) {
         <div class="shop-actions">
           <a class="use" href="${redeemUrl(shop)}" data-use-shop="${esc(shop.id)}">使用優惠</a>
           <button type="button" data-detail-shop="${esc(shop.id)}">詳情</button>
-          <button class="fav ${isFav ? "active" : ""}" type="button" data-fav="${esc(shop.id)}">${isFav ? "已收藏" : "收藏"}</button>
+          <button type="button" data-share-shop="${esc(shop.id)}">分享</button>
+          <button class="fav ${isFav ? "active" : ""}" type="button" data-fav="${esc(shop.id)}" aria-pressed="${String(isFav)}">${isFav ? "已收藏" : "收藏"}</button>
         </div>
       </div>
     </article>
   `;
 }
 
-function bindCardEvents() {
-  document.querySelectorAll("[data-fav]").forEach(button => {
-    if (button.dataset.bound === "1") return;
-    button.dataset.bound = "1";
-    button.addEventListener("click", () => toggleFavorite(button.dataset.fav));
-  });
-  document.querySelectorAll("[data-use-shop]").forEach(link => {
-    if (link.dataset.bound === "1") return;
-    link.dataset.bound = "1";
-    link.addEventListener("click", () => {
-      const shop = findShop(link.dataset.useShop);
-      trackEvent("app_redeem_click", shopEventParams(shop, { source_area: currentScreenName() }));
-    });
-  });
-  document.querySelectorAll("[data-detail-shop]").forEach(button => {
-    if (button.dataset.bound === "1") return;
-    button.dataset.bound = "1";
-    button.addEventListener("click", () => {
-      const shop = findShop(button.dataset.detailShop);
-      openShopDetail(shop);
-      trackEvent("app_shop_detail_click", shopEventParams(shop, { source_area: currentScreenName() }));
-    });
-  });
+function telHref(phone) {
+  const digits = String(phone || "").replace(/[^\d+]/g, "");
+  return digits.length >= 8 ? `tel:${digits}` : "";
 }
 
 function openShopDetail(shop) {
   const modal = document.getElementById("shopModal");
   const body = document.getElementById("shopModalBody");
+  const phoneRow = shop.phone
+    ? telHref(shop.phone)
+      ? `<div><strong>電話：</strong><a href="${esc(telHref(shop.phone))}" data-app-ext-label="電話" data-shop-id="${esc(shop.id)}">${esc(shop.phone)}</a></div>`
+      : `<div><strong>電話：</strong>${esc(shop.phone)}</div>`
+    : "";
+  const lineIdRow = shop.line_id
+    ? `<div><strong>LINE ID：</strong>${esc(shop.line_id)}</div>`
+    : "";
   const info = [
     shop.address ? `<div><strong>地址：</strong>${esc(shop.address)}</div>` : "",
-    shop.phone ? `<div><strong>電話：</strong>${esc(shop.phone)}</div>` : "",
+    phoneRow,
+    lineIdRow,
     shop.business_hours ? `<div><strong>營業時間：</strong>${esc(shop.business_hours)}</div>` : ""
   ].filter(Boolean).join("");
   const links = [
@@ -1152,9 +1360,9 @@ function openShopDetail(shop) {
   ].filter(Boolean).join("");
   body.innerHTML = `
     <div class="modal-shop-main">
-      <div class="modal-shop-logo"><img src="${esc(logoPath(shop.logo))}" alt="${esc(shop.name || "店家 Logo")}" onerror="this.onerror=null;this.src='${DEFAULT_LOGO}'"></div>
+      <div class="modal-shop-logo"><img src="${esc(logoPath(shop.logo))}" alt="${esc(shop.name || "店家 Logo")}" width="88" height="88" decoding="async"></div>
       <div>
-        <h2 id="modalShopName">${esc(shop.name || "店家資訊")}</h2>
+        <h1 id="modalShopName">${esc(shop.name || "店家資訊")}</h1>
         <div class="tags"><span>${esc(shop.category || "其他")}</span><span>${esc(normalizeAreaLabel(shop.area) || "頭竹苗")}</span></div>
       </div>
     </div>
@@ -1163,15 +1371,11 @@ function openShopDetail(shop) {
     ${info ? `<div class="modal-info">${info}</div>` : ""}
     <div class="modal-links">${links}</div>
   `;
-  modal.classList.add("active");
-  modal.setAttribute("aria-hidden", "false");
-  bindCardEvents();
-}
-
-function closeShopDetail() {
-  const modal = document.getElementById("shopModal");
-  modal.classList.remove("active");
-  modal.setAttribute("aria-hidden", "true");
+  if (typeof modal.showModal === "function") {
+    if (!modal.open) modal.showModal();
+  } else {
+    modal.setAttribute("open", "");
+  }
 }
 
 function toggleFavorite(id) {
@@ -1202,8 +1406,7 @@ function redeemUrl(shop) {
 function modalLink(label, url, shop) {
   const href = String(url || "").trim();
   if (!href) return "";
-  const trackingCode = `trackEvent('app_external_link_click', {link_label: '${label}', shop_name: '${shop?.name || ''}', shop_id: '${shop?.id || ''}', section: 'shop_modal'})`;
-  return `<a href="${esc(href)}" target="_blank" rel="noopener" onclick="${trackingCode}">${esc(label)}</a>`;
+  return `<a href="${esc(href)}" target="_blank" rel="noopener" data-app-ext-label="${esc(label)}" data-shop-id="${esc(shop?.id || "")}">${esc(label)}</a>`;
 }
 
 function mapUrl(shop) {
@@ -1215,7 +1418,7 @@ function mapUrl(shop) {
 
 function logoPath(logo) {
   const path = String(logo || "").trim();
-  if (!path || path.includes("default-logo.svg") || path.includes("tzm0000.webp")) return DEFAULT_LOGO;
+  if (!path || path.includes("default-logo.svg") || KNOWN_MISSING_LOGOS.has(path)) return DEFAULT_LOGO;
   return path;
 }
 
@@ -1227,7 +1430,7 @@ function filterShops(keyword) {
     if (category && shop.category !== category) return false;
     if (area && normalizeAreaLabel(shop.area) !== area) return false;
     if (!q) return true;
-    return [shop.name, shop.category, shop.area, shop.offer, shop.description].some(value => String(value || "").toLowerCase().includes(q));
+    return [shop.name, shop.category, shop.area, shop.offer, shop.description, shop.phone, shop.line_id].some(value => String(value || "").toLowerCase().includes(q));
   });
 }
 
@@ -1239,9 +1442,10 @@ function applyCategoryShortcut(category) {
   if (areaSelect) areaSelect.value = "";
   if (searchInput) searchInput.value = "";
   renderShopList();
-  trackEvent("app_quick_category_click", {
-    shop_category: category,
-    result_count: filterShops("").length
+  trackEvent("featured_category_click", {
+    category,
+    result_count: filterShops("").length,
+    section: "app_quick_grid"
   });
 }
 
@@ -1250,10 +1454,6 @@ function fillSelect(id, values) {
   const current = select.value;
   select.innerHTML = `<option value="">全部</option>${values.map(value => `<option value="${esc(value)}">${esc(value)}</option>`).join("")}`;
   if (values.includes(current)) select.value = current;
-}
-
-function uniqueValues(values) {
-  return Array.from(new Set((values || []).map(value => String(value || "").trim()).filter(Boolean))).sort((a, b) => a.localeCompare(b, "zh-Hant"));
 }
 
 function optionValues(configValues, fallbackValues, normalizer = value => value) {
@@ -1297,12 +1497,36 @@ function currentScreenName() {
   return active ? active.id.replace("screen-", "") : "unknown";
 }
 
+async function shareAppShop(shop) {
+  if (!shop?.id) return;
+  const shareUrl = `https://tzm.buyhappygo.com/shops.html?q=${encodeURIComponent(shop.name || "")}`;
+  trackEvent("shop_share_click", shopEventParams(shop, {
+    cta_text: "分享",
+    link_url: shareUrl,
+    section: `app_${currentScreenName()}`
+  }));
+  const text = `我在頭竹苗福利社看到「${shop.name}」的特約優惠：${shop.offer || ""}`;
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: `${shop.name}｜頭竹苗福利社`, text, url: shareUrl });
+      return;
+    } catch {
+      return;
+    }
+  }
+  if (navigator.clipboard) {
+    await navigator.clipboard.writeText(`${text}\n${shareUrl}`);
+    alert("已複製店家優惠連結，可直接貼上分享！");
+  }
+}
+
 function shopEventParams(shop, extra = {}) {
+  const normalizedArea = normalizeAreaLabel(shop?.area || "").replace(/[鎮市鄉]$/, "") || "其他地區";
   return {
     shop_id: shop?.id || "",
     shop_name: shop?.name || "",
-    shop_category: shop?.category || "",
-    shop_area: shop?.area || "",
+    category: shop?.category || "",
+    area: normalizedArea,
     ...extra
   };
 }
@@ -1316,14 +1540,13 @@ function trackEvent(eventName, params = {}) {
   if (typeof window.gtag === "function") {
     window.gtag("event", eventName, payload);
   }
-  console.log("[TZM GA4]", eventName, payload);
 }
 
 function readJson(key, fallback) {
   try {
     const value = JSON.parse(localStorage.getItem(key) || "null");
     return Array.isArray(value) ? value : fallback;
-  } catch (error) {
+  } catch {
     return fallback;
   }
 }

@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /logo_source/
+Disallow: /tools/
 
 Sitemap: https://tzm.buyhappygo.com/sitemap.xml

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#4B2E4F">
+  <title>找不到頁面｜頭竹苗福利社</title>
+  <meta name="description" content="您造訪的頭竹苗福利社頁面網址可能已更新或不存在，請回到首頁或前往特約商店優惠查詢與數位福利卡領取頁面。">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <script>
+    (function () {
+      var canonicalOrigin = "https://tzm.buyhappygo.com";
+      var rawPath = window.location.pathname || "/";
+      var search = window.location.search || "";
+      var hash = window.location.hash || "";
+
+      // 自動修復舊網域子路徑 (/tzm.family/...) 或無副檔名簡短網址 (/shops -> /shops.html)
+      var stripped = rawPath.replace(/^\/tzm\.family(?=\/|$)/i, "") || "/";
+      var cleanMap = {
+        "/index": "/",
+        "/shops": "/shops.html",
+        "/card": "/card.html",
+        "/merchant": "/merchant.html",
+        "/company": "/company.html",
+        "/about": "/about.html",
+        "/news": "/news.html",
+        "/redeem": "/redeem.html",
+        "/app": "/app.html"
+      };
+      var normalizedKey = stripped.replace(/\/+$/, "") || "/";
+      var mapped = cleanMap[normalizedKey.toLowerCase()];
+
+      if (mapped) {
+        window.location.replace(canonicalOrigin + mapped + search + hash);
+        return;
+      }
+      if (stripped !== rawPath) {
+        window.location.replace(canonicalOrigin + stripped + search + hash);
+      }
+    })();
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-5YNZ2NS7L2"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag("js", new Date());
+    gtag("config", "G-5YNZ2NS7L2", {
+      page_path: window.location.pathname,
+      linker: {
+        domains: ["tzm.buyhappygo.com", "buyhappygo.com", "zubida.buyhappygo.com", "yeafa70.github.io"]
+      }
+    });
+    gtag("event", "page_not_found", {
+      broken_path: window.location.pathname + window.location.search,
+      page_referrer: document.referrer || "(direct)"
+    });
+    document.addEventListener("click", function (e) {
+      var lineAnchor = e.target.closest && e.target.closest('a[href*="lin.ee/OuiR6gV"]');
+      if (lineAnchor) {
+        gtag("event", "line_click", {
+          page_path: window.location.pathname,
+          link_text: "頭竹苗福利社官方 LINE",
+          link_url: lineAnchor.href,
+          link_type: "official_line",
+          section: "404_page"
+        });
+      }
+    });
+  </script>
+  <style>
+    :root{
+      --bg:#F3EEE7;
+      --surface:#FFFFFF;
+      --ink:#241F26;
+      --text:#4F4853;
+      --muted:#6A626E;
+      --purple:#4B2E4F;
+      --purple-dark:#38213D;
+      --sage:#7D8F72;
+      --sage-dark:#667A5C;
+      --clay:#C68873;
+      --clay-dark:#A96554;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100svh;
+      display:grid;
+      place-items:center;
+      padding:32px 18px;
+      background:linear-gradient(180deg,#FAF7F2 0%,var(--bg) 100%);
+      color:var(--ink);
+      font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;
+      line-height:1.68;
+    }
+    .error-card{
+      width:min(640px,100%);
+      background:var(--surface);
+      border:1px solid rgba(67,49,71,.12);
+      border-radius:8px;
+      box-shadow:0 16px 40px rgba(36,26,38,.10);
+      padding:36px 28px;
+      text-align:center;
+    }
+    .eyebrow{
+      display:inline-flex;
+      padding:6px 12px;
+      border-radius:6px;
+      background:#F3ECE5;
+      color:var(--clay-dark);
+      font-size:13px;
+      font-weight:900;
+      letter-spacing:.06em;
+      margin-bottom:14px;
+    }
+    h1{
+      margin:0 0 12px;
+      font-size:clamp(28px,5vw,38px);
+      line-height:1.18;
+      color:var(--purple-dark);
+    }
+    p{
+      margin:0 auto 24px;
+      max-width:480px;
+      color:var(--text);
+    }
+    .error-nav{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:12px;
+      margin-bottom:20px;
+    }
+    .error-nav a{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-height:46px;
+      padding:10px 16px;
+      border-radius:6px;
+      font-weight:900;
+      text-decoration:none;
+      transition:transform .18s ease,background-color .18s ease;
+    }
+    .error-nav a:hover{transform:translateY(-1px)}
+    .error-nav a:focus-visible,.line-link:focus-visible{
+      outline:3px solid var(--clay-dark);
+      outline-offset:3px;
+    }
+    .primary{background:var(--purple);color:#fff}
+    .primary:hover{background:var(--purple-dark)}
+    .accent{background:var(--sage);color:#fff}
+    .accent:hover{background:var(--sage-dark)}
+    .secondary{background:#FAF7F2;color:var(--purple);border:1px solid rgba(75,46,79,.18)}
+    .note{margin:0;font-size:14px;color:var(--muted)}
+    .line-link{color:var(--purple);font-weight:900;text-decoration:underline}
+    @media (max-width:560px){
+      .error-card{padding:26px 18px}
+      .error-nav{grid-template-columns:1fr}
+    }
+    @media (prefers-reduced-motion:reduce){
+      .error-nav a{transition:none}
+    }
+  </style>
+</head>
+<body>
+  <main id="main-content">
+    <section class="error-card" aria-labelledby="error-title">
+      <div class="eyebrow">404｜PAGE NOT FOUND</div>
+      <h1 id="error-title">找不到這個頁面</h1>
+      <p>頭竹苗福利社已切換至正式網域 <strong>tzm.buyhappygo.com</strong>，您造訪的舊連結可能已更新或輸入不完整。請從下方入口繼續查詢優惠：</p>
+      <nav class="error-nav" aria-label="錯誤頁快速導覽">
+        <a class="primary" href="https://tzm.buyhappygo.com/">回到福利社首頁</a>
+        <a class="accent" href="https://tzm.buyhappygo.com/shops.html">查詢特約優惠店家</a>
+        <a class="secondary" href="https://tzm.buyhappygo.com/card.html">免費領取數位福利卡</a>
+        <a class="secondary" href="https://tzm.buyhappygo.com/merchant.html">特約商合作申請</a>
+      </nav>
+      <p class="note">需要協助？歡迎前往 <a class="line-link" href="https://lin.ee/OuiR6gV" target="_blank" rel="noopener">頭竹苗福利社官方 LINE</a> 洽詢。</p>
+    </section>
+  </main>
+</body>
+</html>

@@ -7,6 +7,10 @@
 <meta name="description" content="出示頭竹苗福利社特約商店優惠確認頁，由店家確認後記錄優惠使用成效。">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://tzm.buyhappygo.com/redeem.html">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://script.google.com">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="頭竹苗福利社">
 <meta property="og:title" content="使用優惠確認｜頭竹苗福利社">
@@ -19,21 +23,27 @@
 <meta property="og:locale" content="zh_TW">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#4B2E4F">
-<link rel="stylesheet" href="style.css?v=brand-logo-20260703-1">
+<link rel="stylesheet" href="style.css?v=20261129">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-5YNZ2NS7L2"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-5YNZ2NS7L2');
+  gtag('config', 'G-5YNZ2NS7L2', {
+    page_path: window.location.pathname,
+    linker: {
+      domains: ['tzm.buyhappygo.com', 'buyhappygo.com', 'zubida.buyhappygo.com', 'yeafa70.github.io']
+    }
+  });
 </script>
 </head>
 <body>
+<a class="skip-link" href="#main-content">跳至主要內容</a>
 <header class="site-header">
   <div class="container nav">
-    <a class="brand" href="index.html"><span class="brand-mark"><img src="pics/logo/tzm0000.png" alt="頭竹苗福利社 Logo"></span><span class="brand-text"><strong>頭竹苗福利社</strong><span>頭份・竹南・苗栗在地優惠平台</span></span></a>
-    <button class="menu-btn" id="menuBtn" type="button">選單</button>
-    <nav class="nav-links" id="navLinks">
+    <a class="brand" href="index.html" aria-label="頭竹苗福利社首頁"><span class="brand-mark"><picture><source srcset="pics/logo/tzm0000.webp" type="image/webp"><img src="pics/logo/tzm0000.png" alt="頭竹苗福利社 Logo" width="42" height="42" decoding="async"></picture></span><span class="brand-text"><strong>頭竹苗福利社</strong><span>頭份・竹南・苗栗在地優惠平台</span></span></a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks">選單</button>
+    <nav class="nav-links" id="navLinks" aria-label="主要網站導覽">
       <a href="card.html">福利卡</a>
       <a href="shops.html">優惠店家</a>
       <a href="merchant.html">特約商專區</a>
@@ -45,7 +55,7 @@
   </div>
 </header>
 
-<main>
+<main id="main-content">
   <section class="page-hero redeem-hero">
     <div class="container page-hero-card">
       <div class="page-hero-copy">
@@ -81,6 +91,7 @@
       <div class="footer-links">
         <a href="card.html">福利卡領取</a>
         <a href="shops.html">優惠店家</a>
+        <a href="app.html">手機版福利卡</a>
         <a href="merchant.html">特約商專區</a>
         <a href="company.html">企業合作</a>
       </div>
@@ -88,21 +99,21 @@
     <div>
       <h4>官方連結</h4>
       <div class="footer-links">
-        <a href="https://buyhappy.work/B2CEo" target="_blank" rel="noopener">Facebook 粉專</a>
-        <a href="https://lin.ee/OuiR6gV" target="_blank" rel="noopener">官方 LINE</a>
-        <a href="https://www.facebook.com/groups/tzcare" target="_blank" rel="noopener">FB 社團｜我是竹南人</a>
+        <a href="https://buyhappy.work/B2CEo" target="_blank" rel="noopener" data-ga-event="social_click" data-ga-section="footer" data-ga-cta="Facebook 粉專">Facebook 粉專</a>
+        <a href="https://lin.ee/OuiR6gV" target="_blank" rel="noopener" data-ga-event="lead_generation_click" data-ga-category="conversion" data-ga-section="footer" data-ga-cta="官方 LINE">官方 LINE</a>
+        <a href="https://www.facebook.com/groups/tzcare" target="_blank" rel="noopener" data-ga-event="social_click" data-ga-section="footer" data-ga-cta="我是竹南人社團">FB 社團｜我是竹南人</a>
         <a href="https://buyhappy.work/jmmDj" target="_blank" rel="noopener" data-ga-event="footer_tiktok_click" data-ga-section="footer" data-ga-cta="TikTok">TikTok</a>
       </div>
     </div>
   </div>
 </footer>
 
-<button class="backtop" type="button" data-backtop>上</button>
+<button class="backtop" type="button" data-backtop aria-label="回到頁面頂端" hidden>回到頂端</button>
 
 <script>
   window.TZM_REDEEM_LOG_URL = "https://script.google.com/macros/s/AKfycbxRIaOHNHR3M5JKFiFdf20kun2UvNpzAJneVKe8gZ3hrpHc9yX1EByF6dlPdSnw59ia/exec";
 </script>
-<script src="main.js?v=redeem-compact-20260702-1"></script>
-<script src="redeem.js?v=redeem-compact-20260702-1"></script>
+<script defer src="main.js?v=20261129"></script>
+<script defer src="redeem.js?v=20261129"></script>
 </body>
 </html>

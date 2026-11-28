@@ -2,37 +2,34 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://tzm.buyhappygo.com/</loc>
-    <lastmod>2026-10-29</lastmod>
-    <priority>1.00</priority>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://tzm.buyhappygo.com/shops.html</loc>
-    <lastmod>2026-10-29</lastmod>
-    <priority>0.90</priority>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://tzm.buyhappygo.com/card.html</loc>
-    <lastmod>2026-10-29</lastmod>
-    <priority>0.85</priority>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://tzm.buyhappygo.com/app.html</loc>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://tzm.buyhappygo.com/merchant.html</loc>
-    <lastmod>2026-10-29</lastmod>
-    <priority>0.70</priority>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://tzm.buyhappygo.com/company.html</loc>
-    <lastmod>2026-10-29</lastmod>
-    <priority>0.70</priority>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://tzm.buyhappygo.com/about.html</loc>
-    <lastmod>2026-10-29</lastmod>
-    <priority>0.70</priority>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://tzm.buyhappygo.com/news.html</loc>
-    <lastmod>2026-10-29</lastmod>
-    <priority>0.70</priority>
+    <lastmod>2026-11-29</lastmod>
   </url>
 </urlset>

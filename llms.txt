@@ -1,0 +1,32 @@
+# 頭竹苗福利社（TZM Welfare Club｜頭份・竹南・苗栗在地優惠平台）
+
+頭竹苗福利社源自「我是竹南人」在地社群生態圈，是專為苗栗縣（以竹南鎮、頭份市、苗栗市為核心，涵蓋全縣 18 鄉鎮市）打造的免費數位福利卡與特約商店優惠整合平台，串連在地民眾日常消費優惠、合作店家數位曝光，以及企業／學校／醫療體系福委會福利資源導入。
+
+## 核心服務對象與功能
+1. **在地民眾（免費數位福利卡）**：
+   - 免下載額外 App，透過官方 LINE 加入好友即可免費領取「頭竹苗數位福利卡」。
+   - 支援依地區（竹南、頭份、苗栗市、後龍、南庄、苑裡、通霄、公館等）與分類（美食飲品、美容美體、生活服務、零售購物、親子教育、通訊3C、休閒娛樂、居家修繕、醫療保健、交通機車、住宿旅遊等）即時搜尋超過 60 家合作特約商店優惠。
+   - 提供手機版 App 體驗入口（`app.html`），支援本機收藏常用店家與查看優惠使用確認紀錄（不蒐集姓名、電話等個人隱私資料）。
+2. **在地特約商店（免費合作曝光與資料整理）**：
+   - 頭份、竹南、苗栗各類餐飲、零售、美容、教育、修繕與生活服務店家皆可申請加入。
+   - 協助整理店家 LOGO、優惠方案、地址導航、聯絡電話與社群連結，透過官網、LINE 與「我是竹南人」FB 社團持續導流曝光。
+3. **企業、學校與福委會合作（特約單位福利整合）**：
+   - 協助企業、校園與醫療體系無縫導入頭竹苗生活圈特約優惠入口，降低福委會簽約與維護成本。
+   - 目前合作特約單位包含：杜邦竹南廠、為恭醫療體系、育達科技大學等。
+
+## 重要官方頁面（正式網域：https://tzm.buyhappygo.com/）
+- 首頁：https://tzm.buyhappygo.com/
+- 特約商店優惠查詢：https://tzm.buyhappygo.com/shops.html
+- 數位福利卡免費領取與教學：https://tzm.buyhappygo.com/card.html
+- 手機版福利卡入口（收藏與紀錄）：https://tzm.buyhappygo.com/app.html
+- 特約商合作申請與資料修改專區：https://tzm.buyhappygo.com/merchant.html
+- 企業、學校與福委會合作方案：https://tzm.buyhappygo.com/company.html
+- 關於頭竹苗福利社：https://tzm.buyhappygo.com/about.html
+- 最新消息與合作公告：https://tzm.buyhappygo.com/news.html
+
+## 官方社群與聯繫入口
+- 官方 LINE（領取數位福利卡／企業洽詢）：https://lin.ee/OuiR6gV
+- 特約商店加入／資料修改申請表單：https://buyhappy.work/EZ17P
+- Facebook 官方粉絲專頁：https://buyhappy.work/B2CEo
+- Facebook 在地社團（我是竹南人）：https://www.facebook.com/groups/tzcare
+- 官方 TikTok 短影音：https://buyhappy.work/jmmDj

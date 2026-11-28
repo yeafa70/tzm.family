@@ -1,12 +1,13 @@
 const SHOP_CONFIG = {
   lineCardUrl: "https://lin.ee/OuiR6gV",
-  defaultLogo: "pics/logo/tzm0000.png"
+  defaultLogo: "pics/logo/tzm0000.webp",
+  fallbackLogoPng: "pics/logo/tzm0000.png",
+  canonicalOrigin: "https://tzm.buyhappygo.com"
 };
 
-const SHOPS_JS_VERSION = '20260709-mobile-live-data-fix';
-const SHOPS_API_URL = 'https://script.google.com/macros/s/AKfycbzTQNG4GSWTSSLOI5hw37B-CnsYUjJObX2CxXEz_nrT541VjPgUune4_ywxnCb91jyn/exec?action=shops';
-// GitHub Pages 同一 repo / 同一目錄下的靜態 shops.json，作為快速顯示與備援資料。
-const SHOPS_FALLBACK_URL = 'shops.json';
+const SHOPS_JS_VERSION = "20261129-mwg-optimized";
+const SHOPS_API_URL = "https://script.google.com/macros/s/AKfycbzTQNG4GSWTSSLOI5hw37B-CnsYUjJObX2CxXEz_nrT541VjPgUune4_ywxnCb91jyn/exec?action=shops";
+const SHOPS_FALLBACK_URL = "shops.json";
 
 const CATEGORY_ORDER = [
   "美食飲品",
@@ -83,36 +84,18 @@ const AREA_MAP = new Map([
 ]);
 
 const EXTERNAL_AREA_PATTERN = /(新竹|桃園|台中|臺中|台北|臺北|新北|基隆|宜蘭|彰化|南投|雲林|嘉義|台南|臺南|高雄|屏東|花蓮|台東|臺東|澎湖|金門|連江)/;
-
-const FALLBACK_SHOPS = [
-  {
-    id: "fallback-001",
-    name: "竹南小島咖啡",
-    category: "美食飲品",
-    area: "竹南",
-    offer: "持福利卡消費享指定飲品優惠。",
-    description: "提供咖啡、輕食與安靜座位，適合日常聚會與工作休息。",
-    address: "苗栗縣竹南鎮",
-    phone: "",
-    business_hours: "",
-    map_url: "https://www.google.com/maps/search/?api=1&query=竹南咖啡",
-    website_url: "",
-    facebook_url: "",
-    instagram_url: "",
-    line_url: "",
-    logo: SHOP_CONFIG.defaultLogo,
-    images: [],
-    is_featured: true,
-    is_active: true,
-    sort_order: 1,
-    updated_at: ""
-  }
-];
+const KNOWN_MISSING_LOGOS = new Set([
+  "pics/logo/tzm0006.webp",
+  "pics/logo/tzm0067.webp",
+  "pics/logo/tzm0074.webp",
+  "pics/logo/tzm0075.webp"
+]);
 
 let shops = [];
 let categoryOptions = [];
 let areaOptions = [];
 let shopDirectoryInitialized = false;
+let delegatedActionsBound = false;
 let shopsSearchTrackTimer = null;
 
 const $ = id => document.getElementById(id);
@@ -163,8 +146,68 @@ function normalizeBoolean(value, defaultValue = true) {
   return defaultValue;
 }
 
+function parseContactFields(rawPhone, rawLineUrl, rawLineId, rawWebsiteUrl) {
+  let phone = "";
+  let lineUrl = String(rawLineUrl || "").trim();
+  let lineId = String(rawLineId || "").trim();
+  let websiteUrl = String(rawWebsiteUrl || "").trim();
+
+  const val = String(rawPhone || "").trim();
+  if (!val) return { phone, lineUrl, lineId, websiteUrl };
+
+  if (/^https?:\/\//i.test(val)) {
+    if (/lin\.ee|line\.me/i.test(val)) {
+      if (!lineUrl) lineUrl = val;
+    } else if (!websiteUrl) {
+      websiteUrl = val;
+    }
+    return { phone, lineUrl, lineId, websiteUrl };
+  }
+
+  const parts = val.split(/[\/／]+/).map(item => item.trim()).filter(Boolean);
+  for (const part of parts) {
+    if (/^@[a-z0-9._-]+$/i.test(part)) {
+      lineId = part;
+      if (!lineUrl) lineUrl = `https://line.me/R/ti/p/${encodeURIComponent(part)}`;
+      continue;
+    }
+    const linePrefixMatch = part.match(/^(?:line\s*id|id)\s*[:：]?\s*(.+)$/i);
+    if (linePrefixMatch) {
+      lineId = linePrefixMatch[1].trim();
+      continue;
+    }
+    if (/[a-z]/i.test(part)) {
+      lineId = part;
+      continue;
+    }
+    const digits = part.replace(/\D/g, "");
+    if (/^9\d{8}$/.test(digits)) {
+      const full = "0" + digits;
+      phone = `${full.slice(0, 4)}-${full.slice(4, 7)}-${full.slice(7)}`;
+    } else if (/^09\d{8}$/.test(digits)) {
+      phone = `${digits.slice(0, 4)}-${digits.slice(4, 7)}-${digits.slice(7)}`;
+    } else if (/^37\d{6}$/.test(digits)) {
+      phone = `037-${digits.slice(2)}`;
+    } else if (/^037\d{6}$/.test(digits)) {
+      phone = `037-${digits.slice(3)}`;
+    } else if (/^0\d{8,9}$/.test(digits)) {
+      phone = part;
+    } else if (!phone) {
+      phone = part;
+    }
+  }
+
+  return { phone, lineUrl, lineId, websiteUrl };
+}
+
 function normalizeShop(row, index = 0) {
   const sort = Number(row.sort_order);
+  const contact = parseContactFields(
+    row.phone,
+    row.line_url || row.lineUrl,
+    row.line_id || row.lineId,
+    row.website_url || row.websiteUrl
+  );
 
   return {
     id: String(row.id || row.shop_id || row.name || `shop-${index + 1}`),
@@ -174,14 +217,14 @@ function normalizeShop(row, index = 0) {
     offer: row.offer || row.discount || "詳細優惠以本平台公告為主要依據。",
     description: row.description || row.desc || "",
     address: row.address || "",
-    // 有些店家在「電話」欄填了 LINE 或網址：改放到對應欄位，電話欄只留號碼
-    phone: isLinkValue(row.phone) ? "" : (row.phone || ""),
+    phone: contact.phone,
+    line_id: contact.lineId,
     business_hours: row.business_hours || row.hours || "",
     map_url: row.map_url || row.mapUrl || "",
-    website_url: row.website_url || row.websiteUrl || (isLinkValue(row.phone) && !/lin\.ee|line\.me/i.test(row.phone) ? String(row.phone).trim() : ""),
+    website_url: contact.websiteUrl,
     facebook_url: row.facebook_url || row.facebookUrl || "",
     instagram_url: row.instagram_url || row.instagramUrl || "",
-    line_url: row.line_url || row.lineUrl || (isLinkValue(row.phone) && /lin\.ee|line\.me/i.test(row.phone) ? String(row.phone).trim() : ""),
+    line_url: contact.lineUrl,
     logo: row.logo || row.logo_url || row.logoUrl || SHOP_CONFIG.defaultLogo,
     images: normalizeImages(row.images),
     is_featured: normalizeBoolean(row.is_featured ?? row.featured, false),
@@ -191,61 +234,50 @@ function normalizeShop(row, index = 0) {
   };
 }
 
-function isLinkValue(value) {
-  return /^https?:\/\//i.test(String(value || "").trim());
-}
-
 function withCacheBuster(url) {
-  const separator = url.includes('?') ? '&' : '?';
-  return url + separator + '_t=' + Date.now();
+  const separator = url.includes("?") ? "&" : "?";
+  return `${url}${separator}_t=${Date.now()}`;
 }
 
 async function fetchWithTimeout(url, timeoutMs = 8000) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  const response = await fetch(url, {
+    signal: AbortSignal.timeout(timeoutMs),
+    cache: "no-cache",
+    redirect: "follow"
+  });
 
-  try {
-    const response = await fetch(url, {
-      signal: controller.signal,
-      cache: 'no-store',
-      redirect: 'follow'
-    });
-
-    if (!response.ok) {
-      throw new Error('HTTP ' + response.status);
-    }
-
-    return await response.json();
-  } finally {
-    clearTimeout(timer);
+  if (!response.ok) {
+    throw new Error("HTTP " + response.status);
   }
+
+  return await response.json();
 }
 
 async function loadStaticShopsJson() {
-  const data = await fetchWithTimeout(withCacheBuster(SHOPS_FALLBACK_URL), 5000);
+  const data = await fetchWithTimeout(SHOPS_FALLBACK_URL, 5000);
   if (!data || !Array.isArray(data.shops)) {
-    throw new Error('shops.json 回傳格式不正確');
+    throw new Error("shops.json 回傳格式不正確");
   }
   return {
     shops: data.shops || [],
     categories: data.categories || [],
     areas: data.areas || [],
-    updated_at: data.updated_at || '',
-    source: 'shops_json_static'
+    updated_at: data.updated_at || "",
+    source: "shops_json_static"
   };
 }
 
 async function loadGasApiData() {
   const data = await fetchWithTimeout(withCacheBuster(SHOPS_API_URL), 15000);
   if (!data || !Array.isArray(data.shops)) {
-    throw new Error('GAS API 回傳格式不正確');
+    throw new Error("GAS API 回傳格式不正確");
   }
   return {
     shops: data.shops || [],
     categories: data.categories || [],
     areas: data.areas || [],
-    updated_at: data.updated_at || '',
-    source: 'gas_api_background'
+    updated_at: data.updated_at || "",
+    source: "gas_api_background"
   };
 }
 
@@ -256,55 +288,54 @@ function updateShopDataStatus(data, message) {
     el.textContent = message;
     return;
   }
-  const sourceLabel = data?.source === 'gas_api_background'
-    ? '即時資料'
-    : data?.source === 'shops_json_static'
-      ? '快速快取資料'
-      : '資料';
-  const updatedAt = data?.updated_at ? '｜更新時間：' + data.updated_at : '';
-  el.textContent = '資料來源：' + sourceLabel + updatedAt;
+  const sourceLabel =
+    data?.source === "gas_api_background"
+      ? "即時資料"
+      : data?.source === "shops_json_static"
+        ? "快速快取資料"
+        : "資料";
+  const updatedAt = data?.updated_at ? `｜更新時間：${data.updated_at}` : "";
+  el.textContent = `資料來源：${sourceLabel}${updatedAt}`;
 }
 
 function setSyncButtonLoading(isLoading) {
   const btn = $("resyncShopsBtn");
   if (!btn) return;
   btn.disabled = isLoading;
-  btn.textContent = isLoading ? '同步中...' : '重新同步';
+  btn.textContent = isLoading ? "同步中..." : "重新同步";
 }
 
 async function refreshGasData(staticData = null) {
   setSyncButtonLoading(true);
   try {
     const apiData = await loadGasApiData();
-    applyShopsData(apiData, { forceRender: true });
+    applyShopsData(apiData);
     updateShopDataStatus(apiData);
-    console.log('✅ GAS API loaded and applied', { count: apiData.shops.length, updated_at: apiData.updated_at });
   } catch (apiError) {
-    console.warn('⚠️ GAS API failed, keep static shops.json', apiError);
+    console.warn("GAS API 同步失敗，維持靜態 shops.json：", apiError);
     if (staticData) {
-      updateShopDataStatus(staticData, '資料來源：快速快取資料｜即時同步失敗，稍後會再更新');
+      updateShopDataStatus(staticData, "資料來源：快速快取資料｜即時同步稍後自動更新");
     } else {
-      updateShopDataStatus(null, '即時同步失敗，請稍後再試');
+      updateShopDataStatus(null, "即時同步失敗，請稍後再試");
     }
   } finally {
     setSyncButtonLoading(false);
   }
 }
 
-function applyShopsData(data, options = {}) {
+function applyShopsData(data) {
   shops = (data?.shops || [])
     .map(normalizeShop)
     .filter(shop => shop.is_active)
-    .sort((a, b) => a.sort_order - b.sort_order || a.name.localeCompare(b.name, "zh-Hant"));
+    .toSorted((a, b) => a.sort_order - b.sort_order || a.name.localeCompare(b.name, "zh-Hant"));
 
-  if (!shops.length) {
-    console.warn("店家資料目前為空。");
-  }
-
-  categoryOptions = sortByPreferredOrder([
-    ...CATEGORY_ORDER,
-    ...buildOptions(data?.categories, shops.map(shop => shop.category), normalizeCategory, CATEGORY_ORDER)
-  ], CATEGORY_ORDER);
+  categoryOptions = sortByPreferredOrder(
+    [
+      ...CATEGORY_ORDER,
+      ...buildOptions(data?.categories, shops.map(shop => shop.category), normalizeCategory, CATEGORY_ORDER)
+    ],
+    CATEGORY_ORDER
+  );
   areaOptions = collectAreasFromShops(shops, data?.areas);
 
   if ($("shopGrid")) {
@@ -320,25 +351,19 @@ function applyShopsData(data, options = {}) {
 }
 
 async function initShopsPage() {
-  console.log('shops.js version:', SHOPS_JS_VERSION);
   try {
     const staticData = await loadStaticShopsJson();
     applyShopsData(staticData);
-    updateShopDataStatus(staticData, '資料來源：快速快取資料｜正在同步即時資料...');
-    console.log('✅ shops.json loaded', { count: staticData.shops.length, updated_at: staticData.updated_at });
-
+    updateShopDataStatus(staticData, "資料來源：快速快取資料｜正在同步即時資料...");
     refreshGasData(staticData);
   } catch (staticError) {
-    console.warn('shops.json 載入失敗，改嘗試 GAS API：', staticError);
-
+    console.warn("shops.json 載入失敗，改嘗試 GAS API：", staticError);
     try {
       const apiData = await loadGasApiData();
-      applyShopsData(apiData, { forceRender: true });
+      applyShopsData(apiData);
       updateShopDataStatus(apiData);
-      console.log('✅ GAS API loaded and applied', { count: apiData.shops.length, updated_at: apiData.updated_at });
     } catch (apiError) {
-      console.error('shops.json 與 GAS API 都失敗：', apiError);
-      showShopLoadError();
+      showShopLoadError(apiError);
     }
   }
 }
@@ -352,7 +377,7 @@ function showShopLoadError(error) {
   updateShopDataStatus(null, "目前無法載入店家資料，請稍後再試。");
   const grid = $("shopGrid");
   const empty = $("emptyState");
-  if (grid) grid.innerHTML = "";
+  if (grid) grid.replaceChildren();
   if (empty) {
     empty.textContent = "目前無法載入店家資料，請稍後再試。";
     empty.style.display = "block";
@@ -375,9 +400,7 @@ function sortByPreferredOrder(values, preferred) {
 }
 
 function buildOptions(sourceOptions, fallbackValues, normalizer, preferred) {
-  const raw = Array.isArray(sourceOptions) && sourceOptions.length
-    ? sourceOptions.map(optionName)
-    : fallbackValues;
+  const raw = Array.isArray(sourceOptions) && sourceOptions.length ? sourceOptions.map(optionName) : fallbackValues;
   const normalized = raw.map(normalizer).filter(Boolean);
   return sortByPreferredOrder(normalized, preferred);
 }
@@ -414,6 +437,14 @@ function shopGaParams(shop, params = {}) {
   };
 }
 
+function syncChipsState(activeCategory) {
+  document.querySelectorAll(".chip").forEach(chip => {
+    const isSelected = (chip.dataset.category || "") === activeCategory;
+    chip.classList.toggle("active", isSelected);
+    chip.setAttribute("aria-pressed", String(isSelected));
+  });
+}
+
 function populateDirectoryFilters({ preserveCurrent = true } = {}) {
   const categorySelect = $("categorySelect");
   const areaSelect = $("areaSelect");
@@ -431,21 +462,25 @@ function populateDirectoryFilters({ preserveCurrent = true } = {}) {
 
   categorySelect.innerHTML = '<option value="">全部分類</option>' + categories.map(value => `<option value="${esc(value)}">${esc(value)}</option>`).join("");
   areaSelect.innerHTML = '<option value="">全部地區</option>' + areas.map(value => `<option value="${esc(value)}">${esc(value)}</option>`).join("");
-  categoryChips.innerHTML = '<button class="chip active" type="button" data-category="">全部</button>' + categories.map(value => `<button class="chip" type="button" data-category="${esc(value)}">${esc(value)}</button>`).join("");
+  categoryChips.innerHTML =
+    '<button class="chip" type="button" data-category="" aria-pressed="true">全部</button>' +
+    categories.map(value => `<button class="chip" type="button" data-category="${esc(value)}" aria-pressed="false">${esc(value)}</button>`).join("");
 
   if (categories.includes(queryCategory)) categorySelect.value = queryCategory;
   if (areas.includes(queryArea)) areaSelect.value = queryArea;
   if (!preserveCurrent) searchInput.value = query.get("q") || "";
 
-  document.querySelectorAll(".chip").forEach(chip => {
-    chip.classList.toggle("active", (chip.dataset.category || "") === categorySelect.value);
+  syncChipsState(categorySelect.value);
+
+  categoryChips.querySelectorAll(".chip").forEach(chip => {
     chip.addEventListener("click", () => {
       categorySelect.value = chip.dataset.category || "";
-      document.querySelectorAll(".chip").forEach(item => item.classList.remove("active"));
-      chip.classList.add("active");
+      syncChipsState(categorySelect.value);
       updateDirectoryUrl();
       trackGaEvent("category_filter_change", {
         category: categorySelect.value || "全部分類",
+        filter_method: "chip",
+        result_count: getFilteredShops().length,
         section: "shops_filter"
       });
       renderShops();
@@ -467,8 +502,7 @@ function initShopDirectory() {
   searchInput.addEventListener("input", () => {
     updateDirectoryUrl();
     renderShops();
-    
-    // Track search term with debounce
+
     window.clearTimeout(shopsSearchTrackTimer);
     shopsSearchTrackTimer = window.setTimeout(() => {
       const keyword = searchInput.value.trim();
@@ -482,33 +516,39 @@ function initShopDirectory() {
       }
     }, 1000);
   });
+
   categorySelect.addEventListener("change", () => {
-    document.querySelectorAll(".chip").forEach(chip => {
-      chip.classList.toggle("active", (chip.dataset.category || "") === categorySelect.value);
-    });
+    syncChipsState(categorySelect.value);
     updateDirectoryUrl();
     trackGaEvent("category_filter_change", {
       category: categorySelect.value || "全部分類",
+      filter_method: "select",
+      result_count: getFilteredShops().length,
       section: "shops_filter"
     });
     renderShops();
   });
+
   areaSelect.addEventListener("change", () => {
     updateDirectoryUrl();
     trackGaEvent("area_filter_change", {
       area: areaSelect.value || "全部地區",
+      filter_method: "select",
+      result_count: getFilteredShops().length,
       section: "shops_filter"
     });
     renderShops();
   });
+
   resetBtn.addEventListener("click", () => {
     searchInput.value = "";
     categorySelect.value = "";
     areaSelect.value = "";
-    document.querySelectorAll(".chip").forEach(chip => chip.classList.toggle("active", !chip.dataset.category));
+    syncChipsState("");
     updateDirectoryUrl();
     renderShops();
   });
+
   if (resyncBtn) {
     resyncBtn.addEventListener("click", () => {
       updateShopDataStatus(null, "正在重新同步即時資料...");
@@ -519,6 +559,12 @@ function initShopDirectory() {
   shopDirectoryInitialized = true;
   updateDirectoryUrl();
   renderShops();
+
+  // Deep-link auto-open if ?shop_id=xxx is provided
+  const initialShopId = new URLSearchParams(window.location.search).get("shop_id");
+  if (initialShopId && shops.some(s => s.id === initialShopId)) {
+    openShop(initialShopId);
+  }
 }
 
 function updateDirectoryUrl() {
@@ -550,6 +596,7 @@ function getFilteredShops() {
       shop.description,
       shop.address,
       shop.phone,
+      shop.line_id,
       shop.business_hours
     ].join(" ").toLowerCase();
     return (!keyword || text.includes(keyword)) && (!category || shop.category === category) && (!area || shop.area === area);
@@ -560,20 +607,18 @@ function renderFeaturedShops() {
   const grid = $("featuredShopGrid");
   if (!grid) return;
 
-  const list = FEATURED_SHOP_MATCHERS.map(matcher => {
-    const found = shops.find(shop => matcher.tests.some(test => shop.name.includes(test)));
-    if (!found) console.warn(`找不到精選合作店家：${matcher.label}`);
-    return found;
-  }).filter(Boolean);
+  const list = FEATURED_SHOP_MATCHERS.map(matcher =>
+    shops.find(shop => matcher.tests.some(test => shop.name.includes(test)))
+  ).filter(Boolean);
   grid.innerHTML = list.map(featuredCard).join("");
 }
 
 function featuredCard(shop) {
   const linkUrl = `shops.html?q=${encodeURIComponent(shop.name)}`;
   return `<a class="feature-card" href="${attr(linkUrl)}" data-ga-event="featured_shop_click" data-ga-section="featured_shops" data-ga-shop-name="${attr(shop.name)}" data-ga-shop-id="${attr(shop.id)}">
-    <div class="feature-photo logo-frame">${logoImage(shop, "feature-logo")}</div>
+    <div class="feature-photo logo-frame">${logoImage(shop, "feature-logo", 240)}</div>
     <div class="feature-content">
-      <div class="feature-title">${esc(shop.name)}</div>
+      <h3 class="feature-title">${esc(shop.name)}</h3>
       <div class="feature-meta">${esc(shop.area)}</div>
       <div class="feature-tag-row">
         <span class="feature-tag">${esc(shop.category)}</span>
@@ -590,8 +635,8 @@ function renderShops() {
   if (!grid || !empty) return;
 
   const list = getFilteredShops();
-  grid.innerHTML = "";
   if (!list.length) {
+    grid.replaceChildren();
     empty.style.display = "block";
     return;
   }
@@ -604,7 +649,7 @@ function shopCard(shop) {
   const navigationUrl = shop.map_url || mapUrl(shop);
   const useOfferUrl = redeemUrl(shop, "shop_card");
   return `<article class="shop-card">
-    <div class="shop-logo-box">${logoImage(shop, "shop-logo")}</div>
+    <div class="shop-logo-box">${logoImage(shop, "shop-logo", 120)}</div>
     <div class="shop-content">
       <div class="shop-head">
         <div><h3>${esc(shop.name)}</h3></div>
@@ -613,21 +658,26 @@ function shopCard(shop) {
       <div class="offer">${esc(shop.offer)}</div>
     </div>
     <div class="shop-actions">
-      <a class="mini-btn primary" href="${attr(useOfferUrl)}" aria-label="使用 ${attr(shop.name)} 優惠" onclick="trackRedeemStart('${js(shop.id)}', this.href, 'shop_card')">使用</a>
-      <button class="mini-btn" type="button" aria-label="查看 ${attr(shop.name)} 詳情" onclick="openShop('${js(shop.id)}')">詳情</button>
-      <a class="mini-btn" href="${attr(navigationUrl)}" target="_blank" rel="noopener" aria-label="開啟 ${attr(shop.name)} Google 地圖導航" onclick="trackShopNavigation('${js(shop.id)}', this.href, 'shop_card')">導航</a>
-      <button class="mini-btn" type="button" onclick="shareShop('${js(shop.id)}')">分享</button>
+      <a class="mini-btn primary" href="${attr(useOfferUrl)}" aria-label="使用 ${attr(shop.name)} 優惠" data-shop-action="redeem" data-shop-id="${attr(shop.id)}" data-shop-section="shop_card">使用</a>
+      <button class="mini-btn" type="button" aria-label="查看 ${attr(shop.name)} 詳情" data-shop-action="detail" data-shop-id="${attr(shop.id)}">詳情</button>
+      <a class="mini-btn" href="${attr(navigationUrl)}" target="_blank" rel="noopener" aria-label="開啟 ${attr(shop.name)} Google 地圖導航" data-shop-action="map" data-shop-id="${attr(shop.id)}" data-shop-section="shop_card">導航</a>
+      <button class="mini-btn" type="button" aria-label="分享 ${attr(shop.name)} 優惠資訊" data-shop-action="share" data-shop-id="${attr(shop.id)}">分享</button>
     </div>
   </article>`;
 }
 
 function trackShopNavigation(id, linkUrl, section = "shop_card") {
   const shop = shops.find(item => item.id === id);
-  trackGaEvent(section === "shop_modal" ? "shop_modal_navigation_click" : "shop_navigation_click", shopGaParams(shop, {
+  trackGaEvent("shop_navigation_click", shopGaParams(shop, {
     cta_text: section === "shop_modal" ? "Google 地圖" : "導航",
     link_url: linkUrl,
     section
   }));
+}
+
+function telHref(phone) {
+  const digits = String(phone || "").replace(/[^\d+]/g, "");
+  return digits.length >= 8 ? `tel:${digits}` : "";
 }
 
 function openShop(id) {
@@ -645,16 +695,38 @@ function openShop(id) {
   const useOfferUrl = redeemUrl(shop, "shop_modal");
 
   const links = [
-    `<a class="btn btn-redeem" href="${attr(useOfferUrl)}" aria-label="使用 ${attr(shop.name)} 優惠" onclick="trackRedeemStart('${js(shop.id)}', this.href, 'shop_modal')">使用優惠</a>`,
-    shop.map_url || shop.name || shop.address ? `<a class="btn btn-primary" href="${attr(shop.map_url || mapUrl(shop))}" target="_blank" rel="noopener" aria-label="開啟 ${attr(shop.name)} Google 地圖導航" onclick="trackShopNavigation('${js(shop.id)}', this.href, 'shop_modal')">Google 地圖</a>` : "",
-    shop.website_url ? `<a class="btn btn-outline" href="${attr(shop.website_url)}" target="_blank" rel="noopener">官方網站</a>` : "",
-    shop.facebook_url ? `<a class="btn btn-outline" href="${attr(shop.facebook_url)}" target="_blank" rel="noopener">Facebook</a>` : "",
-    shop.instagram_url ? `<a class="btn btn-outline" href="${attr(shop.instagram_url)}" target="_blank" rel="noopener">Instagram</a>` : "",
-    shop.line_url ? `<a class="btn btn-line" href="${attr(shop.line_url)}" target="_blank" rel="noopener">店家 LINE</a>` : ""
+    `<a class="btn btn-redeem" href="${attr(useOfferUrl)}" aria-label="使用 ${attr(shop.name)} 優惠" data-shop-action="redeem" data-shop-id="${attr(shop.id)}" data-shop-section="shop_modal">使用優惠</a>`,
+    shop.map_url || shop.name || shop.address
+      ? `<a class="btn btn-primary" href="${attr(shop.map_url || mapUrl(shop))}" target="_blank" rel="noopener" aria-label="開啟 ${attr(shop.name)} Google 地圖導航" data-shop-action="map" data-shop-id="${attr(shop.id)}" data-shop-section="shop_modal">Google 地圖</a>`
+      : "",
+    shop.website_url
+      ? `<a class="btn btn-outline" href="${attr(shop.website_url)}" target="_blank" rel="noopener" data-shop-action="external" data-shop-id="${attr(shop.id)}" data-link-label="官方網站">官方網站</a>`
+      : "",
+    shop.facebook_url
+      ? `<a class="btn btn-outline" href="${attr(shop.facebook_url)}" target="_blank" rel="noopener" data-shop-action="external" data-shop-id="${attr(shop.id)}" data-link-label="Facebook">Facebook</a>`
+      : "",
+    shop.instagram_url
+      ? `<a class="btn btn-outline" href="${attr(shop.instagram_url)}" target="_blank" rel="noopener" data-shop-action="external" data-shop-id="${attr(shop.id)}" data-link-label="Instagram">Instagram</a>`
+      : "",
+    shop.line_url
+      ? `<a class="btn btn-line" href="${attr(shop.line_url)}" target="_blank" rel="noopener" data-shop-action="line" data-shop-id="${attr(shop.id)}">店家 LINE</a>`
+      : ""
   ].join("");
 
+  const phoneHtml = shop.phone
+    ? telHref(shop.phone)
+      ? `<p><b>電話：</b><a class="contact-tel" href="${attr(telHref(shop.phone))}" data-shop-action="phone" data-shop-id="${attr(shop.id)}">${esc(shop.phone)}</a></p>`
+      : detailRow("電話", shop.phone)
+    : "";
+
+  const lineInfoHtml = shop.line_id
+    ? shop.line_url
+      ? `<p><b>LINE ID：</b><a class="contact-line" href="${attr(shop.line_url)}" target="_blank" rel="noopener" data-shop-action="line" data-shop-id="${attr(shop.id)}">${esc(shop.line_id)}</a></p>`
+      : detailRow("LINE ID", shop.line_id)
+    : "";
+
   $("modalBody").innerHTML = `<div class="modal-shop-summary">
-      <div class="modal-logo-box">${logoImage(shop, "modal-logo")}</div>
+      <div class="modal-logo-box">${logoImage(shop, "modal-logo", 144)}</div>
       <div>
         <div class="tags"><span class="tag">${esc(shop.category)}</span><span class="tag area">${esc(shop.area)}</span></div>
         <div class="offer">${esc(shop.offer)}</div>
@@ -662,37 +734,43 @@ function openShop(id) {
     </div>
     ${shop.description ? `<p>${esc(shop.description)}</p>` : ""}
     ${detailRow("地址", shop.address)}
-    ${detailRow("電話", shop.phone)}
-    ${shop.line_url ? detailRow("LINE", shop.line_url) : ""}
+    ${phoneHtml}
+    ${lineInfoHtml}
     ${shop.business_hours ? detailRow("營業時間", shop.business_hours) : ""}
     <div class="shop-actions">${links}</div>
     <div class="notice">福利優惠以本平台公告為主要依據；如遇店家臨時公休、營運調整或資料尚未即時更新，建議消費前可先向店家確認。若店家需調整優惠內容，請提交修改資料，經審核後更新公告。</div>`;
 
-  modal.classList.add("open");
-  modal.setAttribute("aria-hidden", "false");
+  if (typeof modal.showModal === "function") {
+    if (!modal.open) modal.showModal();
+  } else {
+    modal.setAttribute("open", "");
+  }
 }
 
 async function shareShop(id) {
   const shop = shops.find(item => item.id === id);
   if (!shop) return;
 
+  const shareUrl = `${SHOP_CONFIG.canonicalOrigin}/shops.html?q=${encodeURIComponent(shop.name)}`;
   trackGaEvent("shop_share_click", shopGaParams(shop, {
     cta_text: "分享",
+    link_url: shareUrl,
     section: "shop_card"
   }));
 
-  const text = `我在頭竹苗福利社看到 ${shop.name} 的優惠：${shop.offer}`;
-  const url = `${location.origin}${location.pathname}`;
+  const text = `我在頭竹苗福利社看到「${shop.name}」的特約優惠：${shop.offer}`;
 
   if (navigator.share) {
     try {
-      await navigator.share({ title: shop.name, text, url });
-    } catch (error) {
+      await navigator.share({ title: `${shop.name}｜頭竹苗福利社`, text, url: shareUrl });
+      return;
+    } catch {
       return;
     }
-  } else if (navigator.clipboard) {
-    await navigator.clipboard.writeText(`${text}\n${url}`);
-    alert("已複製店家資訊");
+  }
+  if (navigator.clipboard) {
+    await navigator.clipboard.writeText(`${text}\n${shareUrl}`);
+    alert("已複製店家優惠連結，可直接貼上分享！");
   }
 }
 
@@ -705,7 +783,7 @@ function redeemUrl(shop, section = "shop_card") {
 }
 
 function currentPageSource() {
-  const source = new URLSearchParams(location.search).get("source");
+  const source = new URLSearchParams(window.location.search).get("source");
   return source || "shops";
 }
 
@@ -721,8 +799,11 @@ function trackRedeemStart(id, linkUrl, section = "shop_card") {
 function closeModal() {
   const modal = $("shopModal");
   if (!modal) return;
-  modal.classList.remove("open");
-  modal.setAttribute("aria-hidden", "true");
+  if (typeof modal.close === "function" && modal.open) {
+    modal.close();
+  } else {
+    modal.removeAttribute("open");
+  }
 }
 
 function mapUrl(shop) {
@@ -737,14 +818,15 @@ function detailRow(label, value) {
 
 function logoPath(shop) {
   const logo = String(shop?.logo || "").trim();
-  if (!logo || logo === "pics/logo/default-logo.svg" || logo.endsWith("/default-logo.svg") || logo === "pics/logo/tzm0000.webp" || logo.endsWith("/tzm0000.webp")) {
+  if (!logo || logo === "pics/logo/default-logo.svg" || logo.endsWith("/default-logo.svg") || KNOWN_MISSING_LOGOS.has(logo)) {
     return SHOP_CONFIG.defaultLogo;
   }
   return logo;
 }
 
-function logoImage(shop, className) {
-  return `<img class="${className}" src="${attr(logoPath(shop))}" alt="${attr(logoAlt(shop))}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${SHOP_CONFIG.defaultLogo}';this.alt='${attr(defaultLogoAlt(shop))}';">`;
+function logoImage(shop, className, size = 120) {
+  const src = logoPath(shop);
+  return `<img class="${className}" src="${attr(src)}" alt="${attr(logoAlt(shop))}" width="${size}" height="${size}" loading="lazy" decoding="async">`;
 }
 
 function logoAlt(shop) {
@@ -772,18 +854,68 @@ function attr(value) {
   return esc(value).replaceAll("`", "&#096;");
 }
 
-function js(value) {
-  return String(value || "").replaceAll("\\", "\\\\").replaceAll("'", "\\'");
+function bindDelegatedShopActions() {
+  if (delegatedActionsBound) return;
+  delegatedActionsBound = true;
+
+  document.addEventListener("click", event => {
+    const trigger = event.target.closest("[data-shop-action]");
+    if (!trigger) return;
+
+    const action = trigger.dataset.shopAction;
+    const shopId = trigger.dataset.shopId || "";
+    const section = trigger.dataset.shopSection || "shop_card";
+    const shop = shops.find(item => item.id === shopId);
+
+    if (action === "detail") {
+      openShop(shopId);
+    } else if (action === "share") {
+      shareShop(shopId);
+    } else if (action === "redeem") {
+      trackRedeemStart(shopId, trigger.href || trigger.getAttribute("href") || "", section);
+    } else if (action === "map") {
+      trackShopNavigation(shopId, trigger.href || trigger.getAttribute("href") || "", section);
+    } else if (action === "phone") {
+      trackGaEvent("shop_phone_click", shopGaParams(shop, {
+        cta_text: shop?.phone || "電話撥打",
+        link_url: trigger.getAttribute("href") || "",
+        section: "shop_modal"
+      }));
+    } else if (action === "line") {
+      trackGaEvent("shop_line_click", shopGaParams(shop, {
+        cta_text: "店家 LINE",
+        link_url: trigger.href || trigger.getAttribute("href") || "",
+        section: "shop_modal"
+      }));
+    } else if (action === "external") {
+      trackGaEvent("shop_external_click", shopGaParams(shop, {
+        cta_text: trigger.dataset.linkLabel || "外部連結",
+        link_url: trigger.href || trigger.getAttribute("href") || "",
+        section: "shop_modal"
+      }));
+    }
+  });
+
+  // Fallback image error recovery via capture listener (avoids inline onerror)
+  document.addEventListener(
+    "error",
+    event => {
+      const img = event.target;
+      if (!(img instanceof HTMLImageElement)) return;
+      if (!img.matches(".shop-logo, .feature-logo, .modal-logo")) return;
+      if (img.dataset.fallbackApplied === "1") return;
+      img.dataset.fallbackApplied = "1";
+      img.src = SHOP_CONFIG.fallbackLogoPng;
+    },
+    true
+  );
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  bindDelegatedShopActions();
   const closeButton = $("modalClose");
-  const modal = $("shopModal");
-  if (closeButton) closeButton.addEventListener("click", closeModal);
-  if (modal) {
-    modal.addEventListener("click", event => {
-      if (event.target === modal) closeModal();
-    });
+  if (closeButton && !closeButton.closest("form[method='dialog']")) {
+    closeButton.addEventListener("click", closeModal);
   }
   loadShops();
 });

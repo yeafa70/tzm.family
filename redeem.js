@@ -2,9 +2,17 @@ const REDEEM_CONFIG = {
   shopsUrl: "shops.json",
   gasUrl: "https://script.google.com/macros/s/AKfycbzTQNG4GSWTSSLOI5hw37B-CnsYUjJObX2CxXEz_nrT541VjPgUune4_ywxnCb91jyn/exec?action=shops",
   logUrl: window.TZM_REDEEM_LOG_URL || "",
-  defaultLogo: "pics/logo/tzm0000.png",
+  defaultLogo: "pics/logo/tzm0000.webp",
+  fallbackLogoPng: "pics/logo/tzm0000.png",
   lineUrl: "https://lin.ee/OuiR6gV"
 };
+
+const KNOWN_MISSING_LOGOS = new Set([
+  "pics/logo/tzm0006.webp",
+  "pics/logo/tzm0067.webp",
+  "pics/logo/tzm0074.webp",
+  "pics/logo/tzm0075.webp"
+]);
 
 const redeemState = {
   shop: null,
@@ -23,6 +31,18 @@ async function initRedeemPage() {
   redeemState.clientId = getClientId();
   redeemState.source = getParam("source") || detectSource();
   redeemState.from = getParam("from") || "";
+
+  document.addEventListener(
+    "error",
+    event => {
+      const img = event.target;
+      if (!(img instanceof HTMLImageElement)) return;
+      if (!img.closest(".redeem-logo") || img.dataset.fallbackApplied === "1") return;
+      img.dataset.fallbackApplied = "1";
+      img.src = REDEEM_CONFIG.fallbackLogoPng;
+    },
+    true
+  );
 
   try {
     const data = await loadStaticShopData();
@@ -49,21 +69,19 @@ async function loadStaticShopData() {
 }
 
 async function loadGasShopData() {
-  const data = await fetchJson(REDEEM_CONFIG.gasUrl, 8000);
+  const separator = REDEEM_CONFIG.gasUrl.includes("?") ? "&" : "?";
+  const data = await fetchJson(`${REDEEM_CONFIG.gasUrl}${separator}_t=${Date.now()}`, 8000);
   if (!data || !Array.isArray(data.shops)) throw new Error("GAS API 格式不正確");
   return data;
 }
 
 async function fetchJson(url, timeoutMs) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-  try {
-    const response = await fetch(url, { signal: controller.signal, cache: "no-store" });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    return await response.json();
-  } finally {
-    clearTimeout(timer);
-  }
+  const response = await fetch(url, {
+    signal: AbortSignal.timeout(timeoutMs),
+    cache: "no-cache"
+  });
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  return await response.json();
 }
 
 function applyRedeemData(data) {
@@ -105,7 +123,7 @@ function renderRedeemPage(shop) {
   app.innerHTML = `
     <div class="redeem-card">
       <div class="redeem-shop">
-        <div class="redeem-logo"><img src="${attr(shop.logo)}" alt="${attr(shop.name)} LOGO" loading="lazy" onerror="this.onerror=null;this.src='${REDEEM_CONFIG.defaultLogo}';"></div>
+        <div class="redeem-logo"><img src="${attr(shop.logo)}" alt="${attr(shop.name)} LOGO" width="116" height="116" decoding="async"></div>
         <div>
           <div class="tags"><span class="tag">${esc(shop.category)}</span><span class="tag area">${esc(shop.area)}</span></div>
           <h2>${esc(shop.name)}</h2>
@@ -238,7 +256,7 @@ function showRedeemError(message) {
   const app = document.getElementById("redeemApp");
   if (!app) return;
   app.innerHTML = `
-    <div class="empty redeem-empty">
+    <div class="empty redeem-empty" style="display:grid">
       <strong>${esc(message)}</strong>
       <a class="btn btn-primary" href="shops.html">回到優惠店家查詢</a>
     </div>
@@ -253,8 +271,20 @@ function redeemGaParams(step, extra = {}) {
     shop_name: shop.name,
     category: shop.category,
     area: shop.area,
+    offer: shop.offer,
     source: redeemState.source,
     from: redeemState.from,
+    items: shop.id
+      ? [
+          {
+            item_id: shop.id,
+            item_name: shop.name,
+            item_category: shop.category,
+            item_category2: shop.area,
+            quantity: 1
+          }
+        ]
+      : undefined,
     ...extra
   };
 }
@@ -300,7 +330,7 @@ function detectSource() {
 
 function logoPath(logo) {
   const path = String(logo || "").trim();
-  if (!path || path.includes("default-logo.svg") || path.includes("tzm0000.webp")) return REDEEM_CONFIG.defaultLogo;
+  if (!path || path.includes("default-logo.svg") || KNOWN_MISSING_LOGOS.has(path)) return REDEEM_CONFIG.defaultLogo;
   return path;
 }
 
